@@ -1,0 +1,166 @@
+"""
+Paper trading de la CARTERA completa (reglas congeladas, sin dinero real).
+
+- 8 criptos (BTC, ETH con sus parámetros; BNB, SOL, XRP, ADA, LINK, LTC con los de BTC).
+- Trend Following + Breakout, 1h. Riesgo 0,5 % del capital actual por operación,
+  1 posición por activo, máximo 6 abiertas. Capital de partida = 100.
+- Forward test desde config.FORWARD_TEST_START. Sin estado: se recalcula todo cada vez.
+
+Salida: docs/data/status.json (lo lee el panel) y docs/reports/*.md (resúmenes semanal/mensual).
+Uso: python scripts/run_portfolio_paper.py
+"""
+import json, sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import config
+config.DB_PATH = "db/portfolio_paper.sqlite"
+import pandas as pd
+from src.data_layer import storage
+from src.data_layer.binance_client import fetch_klines, BinanceClientError
+from src.indicators.indicators import add_all_indicators
+from src.strategies import trend_following, breakout
+from src.backtest.engine import run_backtest
+
+SYMBOLS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "LTCUSDT"]
+MAX_OPEN, RISK = 6, config.RISK_PER_TRADE
+FWD = pd.Timestamp(config.FORWARD_TEST_START, tz="UTC")
+OVERLAP = 3 * 3600
+
+
+def update_data(sym):
+    end = datetime.now(timezone.utc)
+    last = storage.get_last_open_time(sym, "1h")
+    start = end - timedelta(days=config.DEFAULT_HISTORY_DAYS) if last is None else \
+        datetime.fromtimestamp(last / 1000 - OVERLAP, tz=timezone.utc)
+    try:
+        storage.save_klines(sym, "1h", fetch_klines(sym, "1h", start, end))
+        return True
+    except BinanceClientError as exc:
+        print(f"  [datos] ERROR {sym}: {exc}")
+        return False
+
+
+def collect():
+    closed, opened, last_prices, data_ok = [], [], {}, {}
+    for sym in SYMBOLS:
+        data_ok[sym] = update_data(sym)
+        df = add_all_indicators(storage.load_ohlcv(sym, "1h")).dropna(subset=["ema_200", "adx_14"])
+        last_prices[sym] = (float(df["close"].iloc[-1]), df.index[-1])
+        tfp = config.FROZEN_TREND_FOLLOWING_PARAMS.get(sym, config.FROZEN_TREND_FOLLOWING_PARAMS["BTCUSDT"])
+        bop = config.FROZEN_BREAKOUT_PARAMS.get(sym, config.FROZEN_BREAKOUT_PARAMS["BTCUSDT"])
+        for name, sig, m in (
+            ("TF", trend_following.generate_signals(df, adx_threshold=tfp["adx_threshold"]), tfp["atr_stop_mult"]),
+            ("BO", breakout.generate_signals(df, range_period=bop["range_period"], volume_mult=bop["volume_mult"]), bop["atr_stop_mult"]),
+        ):
+            for t in run_backtest(df, sig, atr_stop_mult=m, starting_capital=config.STARTING_CAPITAL).trades:
+                if t.entry_time < FWD:
+                    continue
+                rec = dict(sym=sym, strat=name, entry=t.entry_time, entry_price=t.entry_price, stop=t.stop_price)
+                if t.exit_reason == "end_of_data":
+                    px = last_prices[sym][0]
+                    rec["r_open"] = (px - t.entry_price) / (t.entry_price - t.stop_price)
+                    rec["price"] = px
+                    opened.append(rec)
+                else:
+                    rec.update(exit=t.exit_time, exit_price=t.exit_price, reason=t.exit_reason, r=t.r_multiple)
+                    closed.append(rec)
+    return closed, opened, last_prices, data_ok
+
+
+def simulate(closed, opened):
+    """Cartera con capital único. Devuelve curva (realizada), tomadas, descartadas, capital final, aceptadas."""
+    ev = []
+    for r in closed: ev += [(r["entry"], 1, "c", r), (r["exit"], 0, "c", r)]
+    for r in opened: ev.append((r["entry"], 1, "o", r))
+    ev.sort(key=lambda e: (e[0], e[1]))
+    cap, cap_at, pos, curve, skipped, taken = 100.0, {}, [], [], [], 0
+    for ts, k, kind, r in ev:
+        if k == 0:
+            if id(r) in cap_at:
+                r["pnl_pct"] = RISK * r["r"] * 100 * cap_at[id(r)] / cap
+                cap += RISK * cap_at[id(r)] * r["r"]
+                pos = [p for p in pos if p is not r]
+                curve.append((ts, cap))
+        else:
+            if len(pos) < MAX_OPEN and all(p["sym"] != r["sym"] for p in pos):
+                cap_at[id(r)] = cap; pos.append(r); r["taken"] = True; taken += 1
+            else:
+                r["taken"] = False; skipped.append(r)
+    unreal = sum(RISK * cap_at[id(r)] * r["r_open"] for r in opened if r.get("taken"))
+    return curve, taken, skipped, cap, unreal
+
+
+def period_report(title, closed_taken, a, b):
+    sel = [r for r in closed_taken if a <= r["exit"] < b]
+    n = len(sel); w = [r for r in sel if r["r"] > 0]
+    lines = [f"## {title}", f"- Operaciones cerradas: {n}" + (f" | ganadoras {len(w)} ({100*len(w)/n:.0f}%)" if n else ""),
+             f"- R total: {sum(r['r'] for r in sel):+.1f}" if n else "- Sin operaciones cerradas."]
+    for key in ("sym", "strat"):
+        g = {}
+        for r in sel: g.setdefault(r[key], []).append(r["r"])
+        if g: lines.append(f"- Por {'activo' if key=='sym' else 'estrategia'}: " + ", ".join(f"{k} {len(v)} ops {sum(v):+.1f}R" for k, v in sorted(g.items())))
+    return "\n".join(lines)
+
+
+def main():
+    storage.init_db()
+    closed, opened, last_prices, data_ok = collect()
+    curve, taken, skipped, cap, unreal = simulate(closed, opened)
+    now = datetime.now(timezone.utc)
+    taken_closed = sorted([r for r in closed if r.get("taken")], key=lambda r: r["exit"])
+    eq = pd.Series({t: c for t, c in curve}) if curve else pd.Series([100.0])
+    dd = float((eq / eq.cummax() - 1).min()) if len(eq) else 0.0
+    wins = [r for r in taken_closed if r["r"] > 0]
+    gw = sum(r["r"] for r in wins); gl = -sum(r["r"] for r in taken_closed if r["r"] <= 0)
+
+    def ser(r, kind):
+        d = {k: (v.isoformat() if isinstance(v, pd.Timestamp) else v) for k, v in r.items() if k != "taken"}
+        d["kind"] = kind; return d
+
+    status = {
+        "generated_utc": now.isoformat(timespec="seconds"),
+        "forward_start_utc": FWD.isoformat(),
+        "rules": {"risk_pct": RISK * 100, "max_open": MAX_OPEN, "symbols": SYMBOLS, "dinero_real": False},
+        "capital": {"start": 100.0, "realized": round(cap, 2), "with_open": round(cap + unreal, 2),
+                    "return_pct": round(cap + unreal - 100, 2), "max_drawdown_realized_pct": round(dd * 100, 2)},
+        "stats": {"closed_taken": len(taken_closed), "wins": len(wins),
+                  "win_rate_pct": round(100 * len(wins) / len(taken_closed), 1) if taken_closed else None,
+                  "r_total": round(sum(r["r"] for r in taken_closed), 2),
+                  "profit_factor_R": round(gw / gl, 2) if gl > 0 else None,
+                  "signals_skipped_no_slot": len(skipped)},
+        "open_positions": [ser(r, "open") for r in opened if r.get("taken")],
+        "recent_trades": [ser(r, "closed") for r in taken_closed[-15:]][::-1],
+        "data": {s: {"last_candle_utc": last_prices[s][1].isoformat(), "last_price": last_prices[s][0], "ok": data_ok[s]} for s in SYMBOLS},
+        "equity_curve": [[t.isoformat(), round(c, 3)] for t, c in curve][-400:],
+    }
+    out = ROOT / "docs" / "data"; out.mkdir(parents=True, exist_ok=True)
+    (out / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
+
+    # Resúmenes semanal / mensual (se regeneran enteros en cada ejecución)
+    rep = ROOT / "docs" / "reports"; (rep / "weekly").mkdir(parents=True, exist_ok=True); (rep / "monthly").mkdir(parents=True, exist_ok=True)
+    head = (f"# Paper trading cartera cripto — generado {now:%Y-%m-%d %H:%M} UTC\n\n"
+            f"Inicio forward test: {FWD:%Y-%m-%d %H:%M} UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.\n\n"
+            f"**Capital (base 100):** {cap+unreal:.2f} ({cap+unreal-100:+.2f} %) | realizado {cap:.2f} | caída máx. realizada {dd*100:.1f} %\n"
+            f"**Operaciones cerradas:** {len(taken_closed)} | ganadoras {len(wins)} | R total {sum(r['r'] for r in taken_closed):+.1f} | señales descartadas por falta de hueco: {len(skipped)}\n"
+            f"**Posiciones abiertas:** " + (", ".join(f"{r['strat']} {r['sym']} desde {r['entry']:%Y-%m-%d} ({r['r_open']:+.1f}R)" for r in opened if r.get('taken')) or "ninguna") + "\n\n")
+    wk0 = FWD.normalize() - pd.Timedelta(days=FWD.weekday())
+    w = wk0; weekly = []
+    while w <= pd.Timestamp(now):
+        iso = w.isocalendar(); name = f"{iso[0]}-W{iso[1]:02d}"
+        txt = period_report(f"Semana {name} ({w:%d/%m} a {(w+pd.Timedelta(days=6)):%d/%m})", taken_closed, w, w + pd.Timedelta(days=7))
+        (rep / "weekly" / f"{name}.md").write_text(head + txt + "\n"); weekly.append(txt); w += pd.Timedelta(days=7)
+    m = FWD.normalize().replace(day=1); monthly = []
+    while m <= pd.Timestamp(now):
+        nxt = (m + pd.Timedelta(days=32)).replace(day=1)
+        txt = period_report(f"Mes {m:%Y-%m}", taken_closed, m, nxt)
+        (rep / "monthly" / f"{m:%Y-%m}.md").write_text(head + txt + "\n"); monthly.append(txt); m = nxt
+    (rep / "latest.md").write_text(head + "\n\n".join(weekly[-4:]) + "\n\n" + "\n\n".join(monthly[-3:]) + "\n")
+    s = status["capital"]
+    print(f"Cartera: capital {s['with_open']} ({s['return_pct']:+.2f} %), caída máx. {s['max_drawdown_realized_pct']} %, "
+          f"{len(taken_closed)} cerradas, {len(wins)} ganadoras, {len(status['open_positions'])} abiertas, {len(skipped)} descartadas")
+
+
+if __name__ == "__main__":
+    main()
