@@ -9,6 +9,8 @@
 3. `python scripts/run_paper_trading.py` descarga solo lo que falte (si no hay base de datos, reconstruye ~3 años de velas 1h en ~40 s), recalcula todo con los parámetros congelados y muestra el resumen del forward test desde el inicio fijo (`FORWARD_TEST_START` en `config.py`).
 4. No hace falta subir zips ni la base de datos: los datos son públicos y el resultado es determinista.
 
+Bloque 2 (ensemble diario, `src/strategies/ensemble_daily.py`): réplica de Zarattini, Pagani y Barbon (2025), reglas fijadas antes de probarla, en paper trading junto a la cartera principal.
+
 Reglas: parámetros congelados (`config.py`), no se retocan mirando datos posteriores al inicio del forward test.
 
 Test de regresión (17-dic-2026, BD borrada): 46 operaciones cerradas, 4 ganadoras, -20.3 R. 

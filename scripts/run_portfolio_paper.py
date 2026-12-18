@@ -20,7 +20,7 @@ import pandas as pd
 from src.data_layer import storage
 from src.data_layer.binance_client import fetch_klines, BinanceClientError
 from src.indicators.indicators import add_all_indicators
-from src.strategies import trend_following, breakout
+from src.strategies import trend_following, breakout, ensemble_daily
 from src.backtest.engine import run_backtest
 
 SYMBOLS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "LTCUSDT"]
@@ -104,6 +104,37 @@ def period_report(title, closed_taken, a, b):
     return "\n".join(lines)
 
 
+def daily_ensemble_block():
+    """Bloque 2: ensemble diario (réplica Zarattini et al.). Dos escalas de riesgo, solo informativas: 25 % (publicada) y 60 %."""
+    px = {}
+    for sym in SYMBOLS:
+        c = storage.load_ohlcv(sym, "1h")["close"].resample("1D").last().dropna()
+        if len(c) and c.index[-1].normalize() >= pd.Timestamp.now(tz="UTC").normalize():
+            c = c.iloc[:-1]                      # día incompleto fuera
+        px[sym] = c
+    P = pd.DataFrame(px).sort_index()
+    start = FWD.normalize()
+    out = {}
+    for name, vt in (("vol25", 0.25), ("vol60", 0.60)):
+        W = ensemble_daily.target_weights(P, vt)
+        net = ensemble_daily.net_returns(P, W)
+        r = net[net.index > start]
+        entry_cost = W.loc[start].sum() * ensemble_daily.COST_PER_SIDE if start in W.index else 0.0
+        eq = 100 * (1 - entry_cost) * (1 + r).cumprod()
+        dd = float((eq / eq.cummax().clip(lower=100) - 1).min()) if len(eq) else 0.0
+        last = W.iloc[-1]
+        out[name] = {
+            "capital": round(float(eq.iloc[-1]), 2) if len(eq) else 100.0,
+            "return_pct": round(float(eq.iloc[-1] - 100), 2) if len(eq) else 0.0,
+            "max_drawdown_pct": round(dd * 100, 2),
+            "exposure_pct": round(float(last.sum()) * 100, 1),
+            "weights_pct": {k: round(float(v) * 100, 2) for k, v in last.items()},
+            "last_day": P.index[-1].isoformat(),
+            "curve": [[t.isoformat(), round(float(v), 3)] for t, v in eq.items()][-400:],
+        }
+    return out
+
+
 def main():
     storage.init_db()
     closed, opened, last_prices, data_ok = collect()
@@ -134,6 +165,7 @@ def main():
         "recent_trades": [ser(r, "closed") for r in taken_closed[-15:]][::-1],
         "data": {s: {"last_candle_utc": last_prices[s][1].isoformat(), "last_price": last_prices[s][0], "ok": data_ok[s]} for s in SYMBOLS},
         "equity_curve": [[t.isoformat(), round(c, 3)] for t, c in curve][-400:],
+        "daily_ensemble": daily_ensemble_block(),
     }
     out = ROOT / "docs" / "data"; out.mkdir(parents=True, exist_ok=True)
     (out / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
@@ -156,6 +188,9 @@ def main():
         nxt = (m + pd.Timedelta(days=32)).replace(day=1)
         txt = period_report(f"Mes {m:%Y-%m}", taken_closed, m, nxt)
         (rep / "monthly" / f"{m:%Y-%m}.md").write_text(head + txt + "\n"); monthly.append(txt); m = nxt
+    de = status["daily_ensemble"]
+    head += (f"**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital {de['vol25']['capital']} ({de['vol25']['return_pct']:+.2f} %) con objetivo de volatilidad 25 % "
+             f"y {de['vol60']['capital']} ({de['vol60']['return_pct']:+.2f} %) con 60 %; exposición actual {de['vol25']['exposure_pct']} % / {de['vol60']['exposure_pct']} %.\n\n")
     (rep / "latest.md").write_text(head + "\n\n".join(weekly[-4:]) + "\n\n" + "\n\n".join(monthly[-3:]) + "\n")
     s = status["capital"]
     print(f"Cartera: capital {s['with_open']} ({s['return_pct']:+.2f} %), caída máx. {s['max_drawdown_realized_pct']} %, "

@@ -17,6 +17,7 @@ svg{width:100%;height:90px}.warn{border-left:3px solid #f0b429}
 <div class="g"><div class="card"><div class="mu">Cerradas</div><div id="n" class="big">–</div></div><div class="card"><div class="mu">R total</div><div id="r" class="big">–</div></div></div>
 <div class="card"><b>Posiciones abiertas</b><div id="open"></div></div>
 <div class="card"><b>Últimas operaciones</b><div id="recent"></div></div>
+<div class="card"><b>Bloque 2 · ensemble diario</b><div class="mu" style="font-size:12px">Réplica de Zarattini et al. (diario, vol. objetivo). Reglas congeladas.</div><div id="de"></div></div>
 <div class="card"><b>Datos</b><div id="data"></div></div>
 <div class="card"><b>Resúmenes</b><br><a class="b" href="reports/latest.md" id="lat">Último resumen</a><button id="cp">Copiar resumen para Claude</button><div id="msg" class="mu"></div></div>
 <script>
@@ -31,6 +32,8 @@ fetch('data/status.json?'+Date.now()).then(r=>r.json()).then(d=>{
  $('open').innerHTML=d.open_positions.map(p=>`<div class="row"><span>${p.strat} ${p.sym.replace('USDT','')}<br><small>${p.entry.slice(0,16).replace('T',' ')} · entrada ${p.entry_price} · stop ini. ${p.stop.toFixed(4)}</small></span><b class="${cl(p.r_open)}">${f(p.r_open,2)} R</b></div>`).join('')||'<small>Ninguna</small>';
  $('recent').innerHTML=d.recent_trades.map(p=>`<div class="row"><span>${p.strat} ${p.sym.replace('USDT','')}<br><small>${p.exit.slice(0,10)} · ${p.reason}</small></span><b class="${cl(p.r)}">${f(p.r,2)} R</b></div>`).join('')||'<small>Sin operaciones</small>';
  $('data').innerHTML=Object.entries(d.data).map(([k,v])=>`<div class="row"><span>${k}</span><small class="${v.ok?'':'ko'}">${v.last_candle_utc.slice(0,16).replace('T',' ')}</small></div>`).join('');
+ const de=d.daily_ensemble; if(de){ $('de').innerHTML=['vol25','vol60'].map(k=>{const v=de[k];const t=Object.entries(v.weights_pct).filter(([a,b])=>b>0).map(([a,b])=>a.replace('USDT','')+' '+b.toFixed(1)+'%').join(' · ')||'todo en efectivo';
+  return `<div class="row"><span>Objetivo vol. ${k.slice(3)} %<br><small>exposición ${v.exposure_pct} % · ${t}</small></span><b class="${cl(v.return_pct)}">${v.capital.toFixed(2)} (${f(v.return_pct,2)} %)</b></div>`}).join(''); }
  window._d=d;
 });
 $('cp').onclick=()=>fetch('reports/latest.md?'+Date.now()).then(r=>r.text()).then(t=>navigator.clipboard.writeText(t)).then(()=>$('msg').textContent='Copiado: pégalo en el chat con Claude.').catch(()=>$('msg').textContent='No se pudo copiar; abre el resumen y cópialo.');
