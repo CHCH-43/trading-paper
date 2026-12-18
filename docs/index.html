@@ -9,11 +9,11 @@
 h1{font-size:18px;margin:16px 0 2px}small,.mu{color:var(--mu)}.card{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0}
 .big{font-size:30px;font-weight:700}.ok{color:var(--ok)}.ko{color:var(--ko)}.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #243242}
 .row:last-child{border:0}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,a.b{background:var(--ac);color:#04121f;border:0;border-radius:10px;padding:10px 12px;font-weight:600;text-decoration:none;font-size:14px;display:inline-block;margin:4px 4px 0 0}
-svg{width:100%;height:90px}.warn{border-left:3px solid #f0b429}
+svg{width:100%;height:90px}#chart{height:200px;margin-top:6px}.chip{background:#223040;color:var(--tx);border:1px solid #2d3d50;border-radius:14px;padding:3px 9px;font-size:12px;font-weight:500;margin:3px 3px 0 0}.chip.off{opacity:.35}.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.gp{background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:14px;padding:3px 10px;font-size:12px;margin:4px 4px 0 0}.warn{border-left:3px solid #f0b429}
 </style></head><body>
 <h1>Cartera cripto · paper trading</h1><small id="gen">cargando…</small>
 <div class="card warn"><small>Simulación con datos reales. No hay dinero real ni órdenes en ningún exchange.</small></div>
-<div class="card"><div class="mu">Capital (base 100)</div><div class="big" id="cap">–</div><div id="sub" class="mu"></div><svg id="chart" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div>
+<div class="card"><div class="mu">Capital (base 100)</div><div class="big" id="cap">–</div><div id="sub" class="mu"></div><div id="grp"></div><svg id="chart"></svg><div id="chips"></div><small class="mu" id="chn">Una línea por estrategia, todas con base 100 en su fecha de inicio. Toca una etiqueta para ocultarla o mostrarla.</small></div>
 <div class="g"><div class="card"><div class="mu">Cerradas</div><div id="n" class="big">–</div></div><div class="card"><div class="mu">R total</div><div id="r" class="big">–</div></div></div>
 <div class="card"><b>Posiciones abiertas</b><div id="open"></div></div>
 <div class="card"><b>Últimas operaciones</b><div id="recent"></div></div>
@@ -24,13 +24,47 @@ svg{width:100%;height:90px}.warn{border-left:3px solid #f0b429}
 <div class="card"><b>Resúmenes</b><br><a class="b" href="reports/latest.md" id="lat">Último resumen</a><button id="cp">Copiar resumen para Claude</button><div id="msg" class="mu"></div></div>
 <script>
 const f=(x,d=1)=>(x>=0?'+':'')+x.toFixed(d), cl=x=>x>=0?'ok':'ko', $=i=>document.getElementById(i);
+
+const COL=['#5aa9ff','#3ecf8e','#c6f432','#f0b429','#ff8a4c','#ff5d5d','#e879f9','#8b7bff','#22d3ee','#ff9ecb','#ffe066','#14b8a6','#b45309','#d4d4d8','#84cc16'];
+let S=[],on={};
+function build(d){
+ S=[]; let k=0; const st=Date.parse(d.forward_start_utc);
+ const add=(id,lab,name,g,col,dash,curve,start,cap)=>{let p=(curve||[]).map(x=>[Date.parse(x[0]),x[1]]).filter(x=>!isNaN(x[0]));
+  if(!p.length)p=[[start,cap]]; else if(p[0][0]>start)p.unshift([start,100]); S.push({id,lab,name,g,col,dash,p,cap});};
+ add('B1','Cripto','Cartera cripto (Bloque 1)','c',COL[k++],0,d.equity_curve,st,d.capital.with_open);
+ const de=d.daily_ensemble; if(de){add('E25','Ens. 25 %','Ensemble diario vol. 25 % (Bloque 2)','c',COL[k++],0,de.vol25.curve,st,de.vol25.capital);add('E60','Ens. 60 %','Ensemble diario vol. 60 % (Bloque 2)','c',COL[k++],1,de.vol60.curve,st,de.vol60.capital);}
+ const ix=d.indices; if(ix&&ix.strategies){const s0=Date.parse(ix.forward_start);for(const [id,v] of Object.entries(ix.strategies)){const bh=id==='BH';add('I'+id,bh?'B&H':id,v.name+' (Bloque 3)','i',bh?'#94a3b8':COL[k++],bh||id==='A'||id==='B',v.curve,s0,v.capital);}}
+ const cn=d.candidates; if(cn&&cn.items){const s1=Date.parse(cn.forward_start);for(const v of cn.items)add(v.id,v.id,v.name+' (Bloque 4)','n',COL[k++%COL.length],0,v.curve,s1,v.capital);}
+ S.forEach(s=>{if(!(s.id in on))on[s.id]=true;});
+}
+function fmtD(t){return new Date(t).toISOString().slice(5,10).split('-').reverse().join('/');}
+function drawChart(){
+ const el=$('chart'),W=Math.max(el.clientWidth||320,200),H=200,L=34,R=8,T=8,B=18;
+ const V=S.filter(s=>on[s.id]); if(!V.length){el.setAttribute('viewBox','0 0 '+W+' '+H);el.innerHTML='';return;}
+ let x0=1e18,x1=-1e18,y0=100,y1=100; V.forEach(s=>s.p.forEach(([t,v])=>{x0=Math.min(x0,t);x1=Math.max(x1,t);y0=Math.min(y0,v);y1=Math.max(y1,v);}));
+ const pd=Math.max((y1-y0)*0.08,0.5); y0-=pd;y1+=pd;
+ const X=t=>L+(t-x0)/((x1-x0)||1)*(W-L-R),Y=v=>T+(1-(v-y0)/((y1-y0)||1))*(H-T-B);
+ let o='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(100)+'" y2="'+Y(100)+'" stroke="#3a4a5c" stroke-dasharray="3 3"/>';
+ [y0,100,y1].forEach(v=>{o+='<text x="'+(L-4)+'" y="'+(Y(v)+3)+'" fill="#8a99a8" font-size="10" text-anchor="end">'+v.toFixed(0)+'</text>';});
+ o+='<text x="'+L+'" y="'+(H-4)+'" fill="#8a99a8" font-size="10">'+fmtD(x0)+'</text><text x="'+(W-R)+'" y="'+(H-4)+'" fill="#8a99a8" font-size="10" text-anchor="end">'+fmtD(x1)+'</text>';
+ V.forEach(s=>{const pts=s.p.map(([t,v])=>X(t).toFixed(1)+','+Y(v).toFixed(1));
+  if(s.p.length>1)o+='<polyline fill="none" stroke="'+s.col+'" stroke-width="1.8" '+(s.dash?'stroke-dasharray="4 3" ':'')+'points="'+pts.join(' ')+'"/>';
+  const q=pts[pts.length-1].split(',');o+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.6" fill="'+s.col+'"/>';});
+ el.setAttribute('viewBox','0 0 '+W+' '+H); el.innerHTML=o;
+}
+function drawChips(){
+ $('chips').innerHTML=S.map(s=>'<button class="chip'+(on[s.id]?'':' off')+'" data-id="'+s.id+'" title="'+s.name+'"><i style="background:'+s.col+'"></i>'+s.lab+' '+s.cap.toFixed(1)+'</button>').join('');
+ $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{on[b.dataset.id]=!on[b.dataset.id];drawAll();});
+}
+function drawAll(d){ if(d)build(d); if(!$('grp').innerHTML)$('grp').innerHTML=[['all','Todas'],['c','Cripto'],['i','Índice'],['n','Candidatas']].map(([g,t])=>'<button class="gp" data-g="'+g+'">'+t+'</button>').join('');
+ $('grp').querySelectorAll('.gp').forEach(b=>b.onclick=()=>{S.forEach(s=>on[s.id]=b.dataset.g==='all'||s.g===b.dataset.g);drawAll();});
+ drawChart();drawChips();}
+window.addEventListener('resize',()=>{if(S.length)drawChart();});
 fetch('data/status.json?'+Date.now()).then(r=>r.json()).then(d=>{
  const c=d.capital,s=d.stats; $('gen').textContent='Actualizado '+d.generated_utc.replace('T',' ').slice(0,16)+' UTC · desde '+d.forward_start_utc.slice(0,10);
  $('cap').textContent=c.with_open.toFixed(2); $('cap').className='big '+cl(c.return_pct);
  $('sub').textContent=f(c.return_pct,2)+' % · caída máx. realizada '+c.max_drawdown_realized_pct+' %';
  $('n').textContent=s.closed_taken+' ('+s.wins+' gan.)'; $('r').textContent=f(s.r_total); $('r').className='big '+cl(s.r_total);
- const e=d.equity_curve.map(x=>x[1]); if(e.length>1){const mn=Math.min(...e),mx=Math.max(...e);
-  $('chart').innerHTML='<polyline fill="none" stroke="#5aa9ff" stroke-width="2" points="'+e.map((v,i)=>(i/(e.length-1)*300).toFixed(1)+','+(85-(v-mn)/(mx-mn||1)*80).toFixed(1)).join(' ')+'"/>';}
  $('open').innerHTML=d.open_positions.map(p=>`<div class="row"><span>${p.strat} ${p.sym.replace('USDT','')}<br><small>${p.entry.slice(0,16).replace('T',' ')} · entrada ${p.entry_price} · stop ini. ${p.stop.toFixed(4)}</small></span><b class="${cl(p.r_open)}">${f(p.r_open,2)} R</b></div>`).join('')||'<small>Ninguna</small>';
  $('recent').innerHTML=d.recent_trades.map(p=>`<div class="row"><span>${p.strat} ${p.sym.replace('USDT','')}<br><small>${p.exit.slice(0,10)} · ${p.reason}</small></span><b class="${cl(p.r)}">${f(p.r,2)} R</b></div>`).join('')||'<small>Sin operaciones</small>';
  $('data').innerHTML=Object.entries(d.data).map(([k,v])=>`<div class="row"><span>${k}</span><small class="${v.ok?'':'ko'}">${v.last_candle_utc.slice(0,16).replace('T',' ')}</small></div>`).join('');
@@ -38,7 +72,7 @@ fetch('data/status.json?'+Date.now()).then(r=>r.json()).then(d=>{
   return `<div class="row"><span>Objetivo vol. ${k.slice(3)} %<br><small>exposición ${v.exposure_pct} % · ${t}</small></span><b class="${cl(v.return_pct)}">${v.capital.toFixed(2)} (${f(v.return_pct,2)} %)</b></div>`}).join(''); }
  const ix=d.indices; if(ix&&ix.strategies&&Object.keys(ix.strategies).length){ $('ix').innerHTML=Object.values(ix.strategies).map(v=>`<div class="row"><span>${v.name}<br><small>${v.weight_pct==null?'':'peso hoy '+v.weight_pct+' % · '}caída máx. ${v.max_drawdown_pct} %</small></span><b class="${cl(v.return_pct)}">${v.capital.toFixed(2)} (${f(v.return_pct,2)} %)</b></div>`).join('')+`<small class="mu">Último cierre ${ix.last_close_date}: ${ix.last_close} · SMA200 ${ix.sma200}${ix.stale?' · DATOS ANTIGUOS':''} · desde ${ix.forward_start}</small>`;} else if(ix){ $('ix').innerHTML='<small>Sin datos del índice todavía.</small>'; }
  const cn=d.candidates; if(cn&&cn.items&&cn.items.length){ $('cn').innerHTML=cn.items.map(v=>`<div class="row"><span>${v.name}<br><small>${v.market} · histórico ${v.hist.pasa?'PASA':(v.hist.fallos===1?'falla 1 criterio':'NO PASA')} · peso hoy ${v.weight_pct} % · caída máx. ${v.max_drawdown_pct} %</small></span><b class="${cl(v.return_pct)}">${v.capital.toFixed(2)} (${f(v.return_pct,2)} %)</b></div>`).join('')+(cn.stale?'<small class="ko">DATOS ANTIGUOS</small>':''); } else if(cn){ $('cn').innerHTML='<small>Sin datos todavía.</small>'; }
- window._d=d;
+window._d=d; drawAll(d);
 });
 $('cp').onclick=()=>fetch('reports/latest.md?'+Date.now()).then(r=>r.text()).then(t=>navigator.clipboard.writeText(t)).then(()=>$('msg').textContent='Copiado: pégalo en el chat con Claude.').catch(()=>$('msg').textContent='No se pudo copiar; abre el resumen y cópialo.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
