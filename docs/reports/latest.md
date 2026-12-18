@@ -1,12 +1,16 @@
-# Paper trading cartera cripto — generado 2026-12-18 12:43 UTC
+# Paper trading cartera cripto — generado 2026-12-18 20:42 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 87.84 (-12.16 %) | realizado 87.95 | caída máx. realizada -18.1 %
-**Operaciones cerradas:** 93 | ganadoras 17 | R total -24.9 | señales descartadas por falta de hueco: 82
-**Posiciones abiertas:** TF BTCUSDT desde 2026-12-17 (-0.4R), TF ETHUSDT desde 2026-12-17 (+0.0R), TF SOLUSDT desde 2026-12-17 (-0.5R), TF XRPUSDT desde 2026-12-17 (-0.2R), TF ADAUSDT desde 2026-12-17 (+0.3R), BO LINKUSDT desde 2026-12-17 (+0.5R)
+**Capital (base 100):** 88.60 (-11.40 %) | realizado 87.68 | caída máx. realizada -18.3 %
+**Operaciones cerradas:** 94 | ganadoras 17 | R total -25.5 | señales descartadas por falta de hueco: 82
+**Posiciones abiertas:** TF BTCUSDT desde 2026-12-17 (-0.0R), TF ETHUSDT desde 2026-12-17 (+0.6R), TF SOLUSDT desde 2026-12-18 (-0.0R), TF XRPUSDT desde 2026-12-17 (+0.0R), TF ADAUSDT desde 2026-12-17 (+0.8R), BO LINKUSDT desde 2026-12-17 (+0.7R)
 
 **Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 97.97 (-2.03 %) con objetivo de volatilidad 25 % y 97.62 (-2.38 %) con 60 %; exposición actual 1.8 % / 4.4 %.
+
+**Bloque 3 (índice Nasdaq Composite, desde 2026-12-18):** C · SMA200 + vol 12 % 100.0 (+0.00 %, peso hoy 0.0 %) | A · SMA200 100.0 (+0.00 %, peso hoy 0.0 %) | B · gradual 50/100/200 100.0 (+0.00 %, peso hoy 0.0 %) | Comprar y mantener 100.0 (+0.00 %, peso hoy 100 %). Último cierre 2026-12-17.
+
+**Bloque 4 (candidatas en vigilancia, desde 2026-12-18):** N1 · Momentum 12 meses 99.95 (-0.05 %, peso hoy 100.0 %, histórico falla 1 criterio) | E1 · Ensemble diario 99.99 (-0.01 %, peso hoy 14.2 %, histórico pasa) | P1 · Vol-target 15 % 99.98 (-0.02 %, peso hoy 38.2 %, histórico falla 1 criterio) | P2 · Momentum 12m y SMA200 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P3 · BTC momentum 90d + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P4 · ETH momentum 90d + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N3 · BTC tendencia + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N4 · ETH tendencia + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico pasa).
 
 ## Semana 2026-W48 (23/11 a 29/11)
 - Operaciones cerradas: 12 | ganadoras 2 (17%)
@@ -27,10 +31,10 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 - Por estrategia: BO 7 ops -1.5R
 
 ## Semana 2026-W51 (14/12 a 20/12)
-- Operaciones cerradas: 4 | ganadoras 0 (0%)
-- R total: -2.7
-- Por activo: BNBUSDT 1 ops -0.3R, BTCUSDT 1 ops -0.6R, ETHUSDT 1 ops -1.0R, XRPUSDT 1 ops -0.9R
-- Por estrategia: BO 3 ops -2.2R, TF 1 ops -0.6R
+- Operaciones cerradas: 5 | ganadoras 0 (0%)
+- R total: -3.4
+- Por activo: BNBUSDT 1 ops -0.3R, BTCUSDT 1 ops -0.6R, ETHUSDT 1 ops -1.0R, SOLUSDT 1 ops -0.6R, XRPUSDT 1 ops -0.9R
+- Por estrategia: BO 3 ops -2.2R, TF 2 ops -1.2R
 
 ## Mes 2026-10
 - Operaciones cerradas: 35 | ganadoras 5 (14%)
@@ -45,7 +49,7 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 - Por estrategia: BO 18 ops -9.9R, TF 10 ops -4.5R
 
 ## Mes 2026-12
-- Operaciones cerradas: 17 | ganadoras 1 (6%)
-- R total: -8.0
-- Por activo: ADAUSDT 2 ops -0.7R, BNBUSDT 3 ops -1.2R, BTCUSDT 3 ops -1.3R, ETHUSDT 3 ops -1.6R, LINKUSDT 1 ops -0.8R, SOLUSDT 2 ops -0.8R, XRPUSDT 3 ops -1.6R
-- Por estrategia: BO 14 ops -6.1R, TF 3 ops -1.9R
+- Operaciones cerradas: 18 | ganadoras 1 (6%)
+- R total: -8.6
+- Por activo: ADAUSDT 2 ops -0.7R, BNBUSDT 3 ops -1.2R, BTCUSDT 3 ops -1.3R, ETHUSDT 3 ops -1.6R, LINKUSDT 1 ops -0.8R, SOLUSDT 3 ops -1.5R, XRPUSDT 3 ops -1.6R
+- Por estrategia: BO 14 ops -6.1R, TF 4 ops -2.5R
