@@ -18,6 +18,7 @@ svg{width:100%;height:90px}.warn{border-left:3px solid #f0b429}
 <div class="card"><b>Posiciones abiertas</b><div id="open"></div></div>
 <div class="card"><b>Últimas operaciones</b><div id="recent"></div></div>
 <div class="card"><b>Bloque 2 · ensemble diario</b><div class="mu" style="font-size:12px">Réplica de Zarattini et al. (diario, vol. objetivo). Reglas congeladas.</div><div id="de"></div></div>
+<div class="card"><b>Bloque 3 · índice (Nasdaq Composite)</b><div class="mu" style="font-size:12px">Tendencia SMA200 con control de volatilidad. Solo papel. Cierre de FRED con un día de retraso.</div><div id="ix"></div></div>
 <div class="card"><b>Datos</b><div id="data"></div></div>
 <div class="card"><b>Resúmenes</b><br><a class="b" href="reports/latest.md" id="lat">Último resumen</a><button id="cp">Copiar resumen para Claude</button><div id="msg" class="mu"></div></div>
 <script>
@@ -34,6 +35,7 @@ fetch('data/status.json?'+Date.now()).then(r=>r.json()).then(d=>{
  $('data').innerHTML=Object.entries(d.data).map(([k,v])=>`<div class="row"><span>${k}</span><small class="${v.ok?'':'ko'}">${v.last_candle_utc.slice(0,16).replace('T',' ')}</small></div>`).join('');
  const de=d.daily_ensemble; if(de){ $('de').innerHTML=['vol25','vol60'].map(k=>{const v=de[k];const t=Object.entries(v.weights_pct).filter(([a,b])=>b>0).map(([a,b])=>a.replace('USDT','')+' '+b.toFixed(1)+'%').join(' · ')||'todo en efectivo';
   return `<div class="row"><span>Objetivo vol. ${k.slice(3)} %<br><small>exposición ${v.exposure_pct} % · ${t}</small></span><b class="${cl(v.return_pct)}">${v.capital.toFixed(2)} (${f(v.return_pct,2)} %)</b></div>`}).join(''); }
+ const ix=d.indices; if(ix&&ix.strategies&&Object.keys(ix.strategies).length){ $('ix').innerHTML=Object.values(ix.strategies).map(v=>`<div class="row"><span>${v.name}<br><small>${v.weight_pct==null?'':'peso hoy '+v.weight_pct+' % · '}caída máx. ${v.max_drawdown_pct} %</small></span><b class="${cl(v.return_pct)}">${v.capital.toFixed(2)} (${f(v.return_pct,2)} %)</b></div>`).join('')+`<small class="mu">Último cierre ${ix.last_close_date}: ${ix.last_close} · SMA200 ${ix.sma200}${ix.stale?' · DATOS ANTIGUOS':''} · desde ${ix.forward_start}</small>`;} else if(ix){ $('ix').innerHTML='<small>Sin datos del índice todavía.</small>'; }
  window._d=d;
 });
 $('cp').onclick=()=>fetch('reports/latest.md?'+Date.now()).then(r=>r.text()).then(t=>navigator.clipboard.writeText(t)).then(()=>$('msg').textContent='Copiado: pégalo en el chat con Claude.').catch(()=>$('msg').textContent='No se pudo copiar; abre el resumen y cópialo.');

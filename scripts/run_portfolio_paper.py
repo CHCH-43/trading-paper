@@ -135,6 +135,65 @@ def daily_ensemble_block():
     return out
 
 
+INDEX_FWD = pd.Timestamp("2026-12-18")          # inicio fijo del forward test del Bloque 3
+INDEX_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM"
+
+
+def _load_index():
+    """Cierres diarios del Nasdaq Composite (FRED). INDEX_CSV permite probar con un fichero local."""
+    import io, os, urllib.request
+    path = os.environ.get("INDEX_CSV")
+    if path:
+        raw = open(path).read()
+    else:
+        req = urllib.request.Request(INDEX_URL, headers={"User-Agent": "paper-trading-bot"})
+        raw = urllib.request.urlopen(req, timeout=60).read().decode()
+    d = pd.read_csv(io.StringIO(raw))
+    c = pd.Series(pd.to_numeric(d.iloc[:, 1], errors="coerce").values, index=pd.to_datetime(d.iloc[:, 0]).values)
+    return c.dropna().sort_index()
+
+
+def index_block():
+    """Bloque 3: tendencia en el Nasdaq Composite. C es la candidata; A y B, referencias; comprar y mantener, comparación."""
+    from src.strategies import index_trend as it
+    c = _load_index()
+    W = {"C": it.w_C(c), "A": it.w_A(c), "B": it.w_B(c)}
+    names = {"C": "C · SMA200 + vol 12 %", "A": "A · SMA200", "B": "B · gradual 50/100/200"}
+    base = INDEX_FWD - pd.Timedelta(days=1)
+    out = {"series": "NASDAQCOM (FRED)", "forward_start": INDEX_FWD.date().isoformat(), "last_close_date": c.index[-1].date().isoformat(),
+           "last_close": round(float(c.iloc[-1]), 2), "sma200": round(float(c.rolling(200).mean().iloc[-1]), 2), "stale": False, "strategies": {}}
+    def pack(name, r, w):
+        eq = 100 * (1 + r).cumprod()
+        dd = float((eq / eq.cummax().clip(lower=100) - 1).min()) if len(eq) else 0.0
+        return {"name": name, "capital": round(float(eq.iloc[-1]), 2) if len(eq) else 100.0,
+                "return_pct": round(float(eq.iloc[-1] - 100), 2) if len(eq) else 0.0, "max_drawdown_pct": round(dd * 100, 2),
+                "weight_pct": None if w is None else round(float(w.fillna(0).iloc[-1]) * 100, 1),
+                "curve": [[t.date().isoformat(), round(float(v), 3)] for t, v in eq.items()][-400:]}
+    for k, w in W.items():
+        r = it.net_returns(c, w); r = r[r.index > base]
+        out["strategies"][k] = pack(names[k], r, w)
+    r = c.pct_change().fillna(0); r = r[r.index > base]
+    out["strategies"]["BH"] = pack("Comprar y mantener", r, None)
+    return out
+
+
+def index_block_safe(prev):
+    try:
+        return index_block()
+    except Exception as e:                      # sin red o formato distinto: se conserva lo último conocido
+        old = (prev or {}).get("indices")
+        if old:
+            old["stale"] = True; old["error"] = str(e)[:120]; return old
+        return {"error": str(e)[:120], "stale": True, "strategies": {}}
+
+
+def _prev_status():
+    try:
+        return json.loads((ROOT / "docs" / "data" / "status.json").read_text())
+    except Exception:
+        return None
+
+
 def main():
     storage.init_db()
     closed, opened, last_prices, data_ok = collect()
@@ -166,6 +225,7 @@ def main():
         "data": {s: {"last_candle_utc": last_prices[s][1].isoformat(), "last_price": last_prices[s][0], "ok": data_ok[s]} for s in SYMBOLS},
         "equity_curve": [[t.isoformat(), round(c, 3)] for t, c in curve][-400:],
         "daily_ensemble": daily_ensemble_block(),
+        "indices": index_block_safe(_prev_status()),
     }
     out = ROOT / "docs" / "data"; out.mkdir(parents=True, exist_ok=True)
     (out / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
@@ -191,6 +251,11 @@ def main():
     de = status["daily_ensemble"]
     head += (f"**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital {de['vol25']['capital']} ({de['vol25']['return_pct']:+.2f} %) con objetivo de volatilidad 25 % "
              f"y {de['vol60']['capital']} ({de['vol60']['return_pct']:+.2f} %) con 60 %; exposición actual {de['vol25']['exposure_pct']} % / {de['vol60']['exposure_pct']} %.\n\n")
+    ix = status.get("indices", {}).get("strategies", {})
+    if ix:
+        st = status["indices"]
+        head += (f"**Bloque 3 (índice Nasdaq Composite, desde {st['forward_start']}):** " + " | ".join(f"{v['name']} {v['capital']} ({v['return_pct']:+.2f} %, peso hoy {v['weight_pct'] if v['weight_pct'] is not None else '100'} %)" for v in ix.values())
+                 + f". Último cierre {st.get('last_close_date')}" + (" (datos antiguos: no se pudo actualizar)" if st.get("stale") else "") + ".\n\n")
     (rep / "latest.md").write_text(head + "\n\n".join(weekly[-4:]) + "\n\n" + "\n\n".join(monthly[-3:]) + "\n")
     s = status["capital"]
     print(f"Cartera: capital {s['with_open']} ({s['return_pct']:+.2f} %), caída máx. {s['max_drawdown_realized_pct']} %, "
