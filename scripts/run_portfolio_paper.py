@@ -139,8 +139,13 @@ INDEX_FWD = pd.Timestamp("2026-12-18")          # inicio fijo del forward test d
 INDEX_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM"
 
 
+_INDEX_CACHE = {}
+
+
 def _load_index():
-    """Cierres diarios del Nasdaq Composite (FRED). INDEX_CSV permite probar con un fichero local."""
+    """Cierres diarios del Nasdaq Composite (FRED). INDEX_CSV permite probar con un fichero local. Una sola descarga por ejecución."""
+    if "c" in _INDEX_CACHE:
+        return _INDEX_CACHE["c"]
     import io, os, urllib.request
     path = os.environ.get("INDEX_CSV")
     if path:
@@ -150,7 +155,8 @@ def _load_index():
         raw = urllib.request.urlopen(req, timeout=60).read().decode()
     d = pd.read_csv(io.StringIO(raw))
     c = pd.Series(pd.to_numeric(d.iloc[:, 1], errors="coerce").values, index=pd.to_datetime(d.iloc[:, 0]).values)
-    return c.dropna().sort_index()
+    _INDEX_CACHE["c"] = c.dropna().sort_index()
+    return _INDEX_CACHE["c"]
 
 
 def index_block():
@@ -185,6 +191,46 @@ def index_block_safe(prev):
         if old:
             old["stale"] = True; old["error"] = str(e)[:120]; return old
         return {"error": str(e)[:120], "stale": True, "strategies": {}}
+
+
+def candidates_block():
+    """Bloque 4: cuatro candidatas nuevas en vigilancia (PREREGISTRO_CANDIDATAS.md). Reglas fijas; solo papel."""
+    from src.strategies import candidates as cd
+    base = INDEX_FWD - pd.Timedelta(days=1)
+    def crypto_daily(sym):
+        c = storage.load_ohlcv(sym, "1h")["close"].resample("1D").last().dropna()
+        if len(c) and c.index[-1].normalize() >= pd.Timestamp.now(tz="UTC").normalize():
+            c = c.iloc[:-1]
+        c = c.copy(); c.index = c.index.tz_localize(None) if c.index.tz is not None else c.index
+        return c
+    ndq = _load_index(); btc = crypto_daily("BTCUSDT"); eth = crypto_daily("ETHUSDT")
+    specs = [("N1", "N1 · Momentum 12 meses", "Nasdaq Composite", ndq, cd.w_n1(ndq), cd.COST_IDX),
+             ("N2", "N2 · RSI(2) + SMA200", "Nasdaq Composite", ndq, cd.w_n2(ndq), cd.COST_IDX),
+             ("N3", "N3 · BTC tendencia + vol", "BTC", btc, cd.w_crypto(btc), cd.COST_CRYPTO),
+             ("N4", "N4 · ETH tendencia + vol", "ETH", eth, cd.w_crypto(eth), cd.COST_CRYPTO)]
+    items = []
+    for cid, name, market, c, w, cost in specs:
+        r = cd.net_returns(c, w, cost); r = r[r.index > base]
+        w0 = w.fillna(0); wb = float(w0[w0.index <= base].iloc[-1]) if (w0.index <= base).any() else 0.0
+        eq = 100 * (1 - wb * cost) * (1 + r).cumprod()
+        dd = float((eq / eq.cummax().clip(lower=100) - 1).min()) if len(eq) else 0.0
+        items.append({"id": cid, "name": name, "market": market, "hist": cd.HIST[cid],
+                      "capital": round(float(eq.iloc[-1]), 2) if len(eq) else round(100 * (1 - wb * cost), 2),
+                      "return_pct": round(float(eq.iloc[-1] - 100), 2) if len(eq) else round(-wb * cost * 100, 2),
+                      "max_drawdown_pct": round(dd * 100, 2), "weight_pct": round(float(w0.iloc[-1]) * 100, 1),
+                      "start_weight_pct": round(wb * 100, 1), "last_date": c.index[-1].date().isoformat(),
+                      "curve": [[t.date().isoformat(), round(float(v), 3)] for t, v in eq.items()][-400:]})
+    return {"forward_start": INDEX_FWD.date().isoformat(), "stale": False, "items": items}
+
+
+def candidates_block_safe(prev):
+    try:
+        return candidates_block()
+    except Exception as e:
+        old = (prev or {}).get("candidates")
+        if old:
+            old["stale"] = True; old["error"] = str(e)[:120]; return old
+        return {"error": str(e)[:120], "stale": True, "items": []}
 
 
 def _prev_status():
@@ -226,6 +272,7 @@ def main():
         "equity_curve": [[t.isoformat(), round(c, 3)] for t, c in curve][-400:],
         "daily_ensemble": daily_ensemble_block(),
         "indices": index_block_safe(_prev_status()),
+        "candidates": candidates_block_safe(_prev_status()),
     }
     out = ROOT / "docs" / "data"; out.mkdir(parents=True, exist_ok=True)
     (out / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
@@ -256,6 +303,11 @@ def main():
         st = status["indices"]
         head += (f"**Bloque 3 (índice Nasdaq Composite, desde {st['forward_start']}):** " + " | ".join(f"{v['name']} {v['capital']} ({v['return_pct']:+.2f} %, peso hoy {v['weight_pct'] if v['weight_pct'] is not None else '100'} %)" for v in ix.values())
                  + f". Último cierre {st.get('last_close_date')}" + (" (datos antiguos: no se pudo actualizar)" if st.get("stale") else "") + ".\n\n")
+    cs = status.get("candidates", {})
+    if cs.get("items"):
+        head += ("**Bloque 4 (candidatas en vigilancia, desde " + cs["forward_start"] + "):** " + " | ".join(
+            f"{v['name']} {v['capital']} ({v['return_pct']:+.2f} %, peso hoy {v['weight_pct']} %, histórico {'pasa' if v['hist']['pasa'] else 'no pasa'})" for v in cs["items"])
+            + (" (datos antiguos: no se pudo actualizar)" if cs.get("stale") else "") + ".\n\n")
     (rep / "latest.md").write_text(head + "\n\n".join(weekly[-4:]) + "\n\n" + "\n\n".join(monthly[-3:]) + "\n")
     s = status["capital"]
     print(f"Cartera: capital {s['with_open']} ({s['return_pct']:+.2f} %), caída máx. {s['max_drawdown_realized_pct']} %, "
