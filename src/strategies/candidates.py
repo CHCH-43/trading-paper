@@ -49,6 +49,7 @@ def net_returns(c, w, cost):
 # Resultado histórico fijado el 2026-12-18 (scripts/run_candidates_study.py). N1/N2: Nasdaq Composite 1971-2026; N3/N4: Binance diario 2017-2026.
 HIST = {
  "N1": {
+  "fallos": 1,
   "pasa": False,
   "cagr_pct": 9.1,
   "maxdd_pct": -42.3,
@@ -58,6 +59,7 @@ HIST = {
   "bh_sharpe": 0.58
  },
  "N2": {
+  "fallos": 4,
   "pasa": False,
   "cagr_pct": -0.1,
   "maxdd_pct": -76.9,
@@ -67,6 +69,7 @@ HIST = {
   "bh_sharpe": 0.59
  },
  "N3": {
+  "fallos": 1,
   "pasa": False,
   "cagr_pct": 21.8,
   "maxdd_pct": -45.1,
@@ -76,6 +79,7 @@ HIST = {
   "bh_sharpe": 0.57
  },
  "N4": {
+  "fallos": 0,
   "pasa": True,
   "cagr_pct": 25.6,
   "maxdd_pct": -37.7,

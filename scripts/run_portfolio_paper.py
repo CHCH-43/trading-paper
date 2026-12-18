@@ -205,7 +205,6 @@ def candidates_block():
         return c
     ndq = _load_index(); btc = crypto_daily("BTCUSDT"); eth = crypto_daily("ETHUSDT")
     specs = [("N1", "N1 · Momentum 12 meses", "Nasdaq Composite", ndq, cd.w_n1(ndq), cd.COST_IDX),
-             ("N2", "N2 · RSI(2) + SMA200", "Nasdaq Composite", ndq, cd.w_n2(ndq), cd.COST_IDX),
              ("N3", "N3 · BTC tendencia + vol", "BTC", btc, cd.w_crypto(btc), cd.COST_CRYPTO),
              ("N4", "N4 · ETH tendencia + vol", "ETH", eth, cd.w_crypto(eth), cd.COST_CRYPTO)]
     items = []
@@ -306,7 +305,7 @@ def main():
     cs = status.get("candidates", {})
     if cs.get("items"):
         head += ("**Bloque 4 (candidatas en vigilancia, desde " + cs["forward_start"] + "):** " + " | ".join(
-            f"{v['name']} {v['capital']} ({v['return_pct']:+.2f} %, peso hoy {v['weight_pct']} %, histórico {'pasa' if v['hist']['pasa'] else 'no pasa'})" for v in cs["items"])
+            f"{v['name']} {v['capital']} ({v['return_pct']:+.2f} %, peso hoy {v['weight_pct']} %, histórico {'pasa' if v['hist']['pasa'] else ('falla 1 criterio' if v['hist'].get('fallos')==1 else 'no pasa')})" for v in cs["items"])
             + (" (datos antiguos: no se pudo actualizar)" if cs.get("stale") else "") + ".\n\n")
     (rep / "latest.md").write_text(head + "\n\n".join(weekly[-4:]) + "\n\n" + "\n\n".join(monthly[-3:]) + "\n")
     s = status["capital"]
