@@ -1,12 +1,12 @@
-# Paper trading cartera cripto — generado 2026-12-19 23:14 UTC
+# Paper trading cartera cripto — generado 2026-12-20 04:47 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 90.00 (-10.00 %) | realizado 87.68 | caída máx. realizada -18.3 %
+**Capital (base 100):** 89.43 (-10.57 %) | realizado 87.68 | caída máx. realizada -18.3 %
 **Operaciones cerradas:** 94 | ganadoras 17 | R total -25.5 | señales descartadas por falta de hueco: 82
-**Posiciones abiertas:** TF BTCUSDT desde 2026-12-17 (+0.5R), TF ETHUSDT desde 2026-12-17 (+1.2R), TF SOLUSDT desde 2026-12-18 (+0.7R), TF XRPUSDT desde 2026-12-17 (+0.6R), TF ADAUSDT desde 2026-12-17 (+1.3R), BO LINKUSDT desde 2026-12-17 (+1.0R)
+**Posiciones abiertas:** TF BTCUSDT desde 2026-12-17 (+0.3R), TF ETHUSDT desde 2026-12-17 (+1.1R), TF SOLUSDT desde 2026-12-18 (+0.5R), TF XRPUSDT desde 2026-12-17 (+0.3R), TF ADAUSDT desde 2026-12-17 (+1.0R), BO LINKUSDT desde 2026-12-17 (+0.9R)
 
-**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 98.03 (-1.97 %) con objetivo de volatilidad 25 % y 97.75 (-2.25 %) con 60 %; exposición actual 5.5 % / 13.2 %.
+**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 98.17 (-1.83 %) con objetivo de volatilidad 25 % y 98.1 (-1.90 %) con 60 %; exposición actual 6.8 % / 16.3 %.
 
 **Bloque 3 (índice Nasdaq Composite, desde 2026-12-18):** C · SMA200 + vol 12 % 100.0 (+0.00 %, peso hoy 0.0 %) | A · SMA200 100.0 (+0.00 %, peso hoy 0.0 %) | B · gradual 50/100/200 100.0 (+0.00 %, peso hoy 0.0 %) | Comprar y mantener 100.0 (+0.00 %, peso hoy 100 %). Último cierre 2026-12-17 (datos antiguos: no se pudo actualizar).
 
