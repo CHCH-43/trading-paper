@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T13:03:45+00:00",
+ "generated_utc": "2026-12-21T15:52:59+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -18,32 +18,34 @@
  },
  "capital": {
   "start": 100.0,
-  "realized": 88.32,
-  "with_open": 88.62,
-  "return_pct": -11.38,
+  "realized": 88.57,
+  "with_open": 88.57,
+  "return_pct": -11.43,
   "max_drawdown_realized_pct": -18.31
  },
  "stats": {
-  "closed_taken": 99,
-  "wins": 21,
-  "win_rate_pct": 21.2,
-  "r_total": -24.06,
-  "profit_factor_R": 0.44,
+  "closed_taken": 100,
+  "wins": 22,
+  "win_rate_pct": 22.0,
+  "r_total": -23.5,
+  "profit_factor_R": 0.45,
   "signals_skipped_no_slot": 82
  },
- "open_positions": [
+ "open_positions": [],
+ "recent_trades": [
   {
    "sym": "LINKUSDT",
    "strat": "BO",
    "entry": "2026-12-17T04:00:00+00:00",
    "entry_price": 7.267632,
    "stop": 6.60954071849297,
-   "r_open": 0.6889135485305122,
-   "price": 7.721,
-   "kind": "open"
-  }
- ],
- "recent_trades": [
+   "exit": "2026-12-21T14:00:00+00:00",
+   "exit_price": 7.646377196000392,
+   "reason": "trailing_stop",
+   "r": 0.5639017401272588,
+   "pnl_pct": 0.280777244804241,
+   "kind": "closed"
+  },
   {
    "sym": "ETHUSDT",
    "strat": "TF",
@@ -66,8 +68,8 @@
    "exit": "2026-12-21T02:00:00+00:00",
    "exit_price": 45574.75491914907,
    "reason": "trailing_stop",
-   "r": -0.034911542929350545,
-   "pnl_pct": -0.01742540780715994,
+   "r": -0.03491154292935055,
+   "pnl_pct": -0.017425407807159943,
    "kind": "closed"
   },
   {
@@ -105,8 +107,8 @@
    "exit": "2026-12-20T22:00:00+00:00",
    "exit_price": 0.7696467679422974,
    "reason": "trailing_stop",
-   "r": 0.019430844200396116,
-   "pnl_pct": 0.00974604033297019,
+   "r": 0.019430844200396126,
+   "pnl_pct": 0.009746040332970198,
    "kind": "closed"
   },
   {
@@ -157,7 +159,7 @@
    "exit": "2026-12-14T20:00:00+00:00",
    "exit_price": 1432.6146172246579,
    "reason": "trailing_stop",
-   "r": -0.966261415583292,
+   "r": -0.9662614155832921,
    "pnl_pct": -0.48454993401297297,
    "kind": "closed"
   },
@@ -170,8 +172,8 @@
    "exit": "2026-12-14T09:00:00+00:00",
    "exit_price": 46742.85850365586,
    "reason": "trailing_stop",
-   "r": -0.58579152392943,
-   "pnl_pct": -0.292895761964715,
+   "r": -0.5857915239294301,
+   "pnl_pct": -0.29289576196471506,
    "kind": "closed"
   },
   {
@@ -183,8 +185,8 @@
    "exit": "2026-12-11T14:00:00+00:00",
    "exit_price": 0.12336650149786878,
    "reason": "trailing_stop",
-   "r": -0.22451979416507672,
-   "pnl_pct": -0.1129986723198913,
+   "r": -0.22451979416507667,
+   "pnl_pct": -0.11299867231989129,
    "kind": "closed"
   },
   {
@@ -222,63 +224,50 @@
    "exit": "2026-12-10T23:00:00+00:00",
    "exit_price": 57.927906084633655,
    "reason": "trailing_stop",
-   "r": -0.39282513950392456,
-   "pnl_pct": -0.19681691144394234,
-   "kind": "closed"
-  },
-  {
-   "sym": "BNBUSDT",
-   "strat": "BO",
-   "entry": "2026-12-06T13:00:00+00:00",
-   "entry_price": 457.12844999999993,
-   "stop": 393.02892326947165,
-   "exit": "2026-12-10T23:00:00+00:00",
-   "exit_price": 438.32103248209035,
-   "reason": "trailing_stop",
-   "r": -0.3002477480262834,
-   "pnl_pct": -0.15020696347169382,
+   "r": -0.3928251395039245,
+   "pnl_pct": -0.1968169114439423,
    "kind": "closed"
   }
  ],
  "data": {
   "BTCUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 45126.17,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 45211.73,
    "ok": true
   },
   "ETHUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 1490.19,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 1481.11,
    "ok": true
   },
   "BNBUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 439.6,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 440.9,
    "ok": true
   },
   "SOLUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 57.71,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 57.72,
    "ok": true
   },
   "XRPUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 0.7552,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 0.7493,
    "ok": true
   },
   "ADAUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 0.1269,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 0.1262,
    "ok": true
   },
   "LINKUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 7.721,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 7.702,
    "ok": true
   },
   "LTCUSDT": {
-   "last_candle_utc": "2026-12-21T13:00:00+00:00",
-   "last_price": 41.48,
+   "last_candle_utc": "2026-12-21T15:00:00+00:00",
+   "last_price": 41.64,
    "ok": true
   }
  },
@@ -678,12 +667,16 @@
   [
    "2026-12-21T08:00:00+00:00",
    88.321
+  ],
+  [
+   "2026-12-21T14:00:00+00:00",
+   88.569
   ]
  ],
  "btc": {
-  "price": 45126.17,
-  "change_24h_pct": -4.16,
-  "change_7d_pct": -3.76,
+  "price": 45211.73,
+  "change_24h_pct": -2.52,
+  "change_7d_pct": -3.81,
   "sma50": 59671.95,
   "sma200": 68867.7,
   "trend": "bajista"
