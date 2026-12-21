@@ -266,6 +266,20 @@ def candidates_block_safe(prev):
         return {"error": str(e)[:120], "stale": True, "items": []}
 
 
+def btc_summary():
+    """Precio y tendencia de BTC, solo informativo (no lo usa ninguna estrategia).
+    Alcista: precio y SMA50 por encima de la SMA200 diaria; bajista: ambos por debajo; mixta: el resto."""
+    h = storage.load_ohlcv("BTCUSDT", "1h")["close"]
+    price, now = float(h.iloc[-1]), h.index[-1]
+    d = h.resample("1D").last().dropna()
+    d = d[d.index < now.normalize()]                  # solo días cerrados
+    sma50, sma200 = float(d.tail(50).mean()), float(d.tail(200).mean())
+    trend = "alcista" if price > sma200 and sma50 > sma200 else "bajista" if price < sma200 and sma50 < sma200 else "mixta"
+    chg = lambda hours: round(float(price / h[h.index <= now - pd.Timedelta(hours=hours)].iloc[-1] - 1) * 100, 2)
+    return {"price": round(price, 2), "change_24h_pct": chg(24), "change_7d_pct": chg(168),
+            "sma50": round(sma50, 2), "sma200": round(sma200, 2), "trend": trend}
+
+
 def _prev_status():
     try:
         return json.loads((ROOT / "docs" / "data" / "status.json").read_text())
@@ -303,6 +317,7 @@ def main():
         "recent_trades": [ser(r, "closed") for r in taken_closed[-15:]][::-1],
         "data": {s: {"last_candle_utc": last_prices[s][1].isoformat(), "last_price": last_prices[s][0], "ok": data_ok[s]} for s in SYMBOLS},
         "equity_curve": [[t.isoformat(), round(c, 3)] for t, c in curve][-400:],
+        "btc": btc_summary(),
         "daily_ensemble": daily_ensemble_block(),
         "indices": index_block_safe(_prev_status()),
         "candidates": candidates_block_safe(_prev_status()),
