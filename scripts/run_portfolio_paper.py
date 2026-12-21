@@ -142,14 +142,31 @@ INDEX_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM"
 _INDEX_CACHE = {}
 
 
+def _fred_api(key):
+    """CSV (fecha, valor) desde la API oficial de FRED. Los errores no incluyen la URL para no publicar la clave."""
+    import urllib.error, urllib.parse, urllib.request
+    q = urllib.parse.urlencode({"series_id": "NASDAQCOM", "api_key": key, "file_type": "json"})
+    req = urllib.request.Request("https://api.stlouisfed.org/fred/series/observations?" + q, headers={"User-Agent": "paper-trading-bot"})
+    try:
+        obs = json.loads(urllib.request.urlopen(req, timeout=60).read())["observations"]
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"API FRED: HTTP {e.code}") from None
+    except Exception as e:
+        raise RuntimeError(f"API FRED: {type(e).__name__}") from None
+    return "date,NASDAQCOM\n" + "".join(f"{o['date']},{o['value']}\n" for o in obs)
+
+
 def _load_index():
     """Cierres diarios del Nasdaq Composite (FRED). INDEX_CSV permite probar con un fichero local. Una sola descarga por ejecución."""
     if "c" in _INDEX_CACHE:
         return _INDEX_CACHE["c"]
     import io, os, urllib.request
     path = os.environ.get("INDEX_CSV")
+    key = os.environ.get("FRED_API_KEY", "").strip()
     if path:
         raw = open(path).read()
+    elif key:
+        raw = _fred_api(key)
     else:
         req = urllib.request.Request(INDEX_URL, headers={"User-Agent": "paper-trading-bot"})
         raw = urllib.request.urlopen(req, timeout=60).read().decode()

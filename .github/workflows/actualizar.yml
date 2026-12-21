@@ -18,6 +18,8 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -r requirements.txt
       - run: python scripts/run_portfolio_paper.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # opcional; sin ella se usa la descarga CSV pública
       - name: Guardar resultados
         run: |
           git config user.name "paper-trading-bot"

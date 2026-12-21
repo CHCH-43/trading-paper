@@ -94,3 +94,8 @@ Con datos verificados y limpios, el siguiente paso es construir las
 reglas exactas de las estrategias #1 (Trend Following EMA+ADX) y
 #2 (Breakout con volumen) sobre estos datos reales, ya con umbrales
 concretos — no antes.
+
+## Datos FRED
+
+This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. [Terms of Use](https://fred.stlouisfed.org/docs/api/terms_of_use.html).
+Para usar la API, crear el secret `FRED_API_KEY` en Settings > Secrets and variables > Actions.
