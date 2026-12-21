@@ -193,7 +193,7 @@ def index_block_safe(prev):
         return {"error": str(e)[:120], "stale": True, "strategies": {}}
 
 
-def candidates_block():
+def candidates_block(prev=None):
     """Bloque 4: cuatro candidatas nuevas en vigilancia (PREREGISTRO_CANDIDATAS.md). Reglas fijas; solo papel."""
     from src.strategies import candidates as cd
     base = INDEX_FWD - pd.Timedelta(days=1)
@@ -203,17 +203,26 @@ def candidates_block():
             c = c.iloc[:-1]
         c = c.copy(); c.index = c.index.tz_localize(None) if c.index.tz is not None else c.index
         return c
-    ndq = _load_index(); btc = crypto_daily("BTCUSDT"); eth = crypto_daily("ETHUSDT")
-    specs = [("N1", "N1 · Momentum 12 meses", "Nasdaq Composite", ndq, cd.w_n1(ndq), cd.COST_IDX),
-             ("E1", "E1 · Ensemble diario", "Nasdaq Composite", ndq, cd.w_e1(ndq), cd.COST_IDX),
-             ("P1", "P1 · Vol-target 15 %", "Nasdaq Composite", ndq, cd.w_p1(ndq), cd.COST_IDX),
-             ("P2", "P2 · Momentum 12m y SMA200", "Nasdaq Composite", ndq, cd.w_p2(ndq), cd.COST_IDX),
+    try:
+        ndq, err = _load_index(), None
+    except Exception as e:                      # FRED caído: las de cripto (Binance) se siguen calculando
+        ndq, err = None, str(e)[:120]
+    old = {v["id"]: v for v in ((prev or {}).get("candidates") or {}).get("items", [])}
+    btc = crypto_daily("BTCUSDT"); eth = crypto_daily("ETHUSDT")
+    specs = [("N1", "N1 · Momentum 12 meses", "Nasdaq Composite", ndq, None if ndq is None else cd.w_n1(ndq), cd.COST_IDX),
+             ("E1", "E1 · Ensemble diario", "Nasdaq Composite", ndq, None if ndq is None else cd.w_e1(ndq), cd.COST_IDX),
+             ("P1", "P1 · Vol-target 15 %", "Nasdaq Composite", ndq, None if ndq is None else cd.w_p1(ndq), cd.COST_IDX),
+             ("P2", "P2 · Momentum 12m y SMA200", "Nasdaq Composite", ndq, None if ndq is None else cd.w_p2(ndq), cd.COST_IDX),
              ("P3", "P3 · BTC momentum 90d + vol", "BTC", btc, cd.w_crypto_mom(btc), cd.COST_CRYPTO),
              ("P4", "P4 · ETH momentum 90d + vol", "ETH", eth, cd.w_crypto_mom(eth), cd.COST_CRYPTO),
              ("N3", "N3 · BTC tendencia + vol", "BTC", btc, cd.w_crypto(btc), cd.COST_CRYPTO),
              ("N4", "N4 · ETH tendencia + vol", "ETH", eth, cd.w_crypto(eth), cd.COST_CRYPTO)]
     items = []
     for cid, name, market, c, w, cost in specs:
+        if c is None:                           # sin índice: se conserva lo último conocido
+            if cid in old:
+                items.append(old[cid])
+            continue
         r = cd.net_returns(c, w, cost); r = r[r.index > base]
         w0 = w.fillna(0); wb = float(w0[w0.index <= base].iloc[-1]) if (w0.index <= base).any() else 0.0
         eq = 100 * (1 - wb * cost) * (1 + r).cumprod()
@@ -224,12 +233,15 @@ def candidates_block():
                       "max_drawdown_pct": round(dd * 100, 2), "weight_pct": round(float(w0.iloc[-1]) * 100, 1),
                       "start_weight_pct": round(wb * 100, 1), "last_date": c.index[-1].date().isoformat(),
                       "curve": [[t.date().isoformat(), round(float(v), 3)] for t, v in eq.items()][-400:]})
-    return {"forward_start": INDEX_FWD.date().isoformat(), "stale": False, "items": items}
+    out = {"forward_start": INDEX_FWD.date().isoformat(), "stale": err is not None, "items": items}
+    if err:
+        out["error"] = err
+    return out
 
 
 def candidates_block_safe(prev):
     try:
-        return candidates_block()
+        return candidates_block(prev)
     except Exception as e:
         old = (prev or {}).get("candidates")
         if old:
@@ -311,7 +323,7 @@ def main():
     if cs.get("items"):
         head += ("**Bloque 4 (candidatas en vigilancia, desde " + cs["forward_start"] + "):** " + " | ".join(
             f"{v['name']} {v['capital']} ({v['return_pct']:+.2f} %, peso hoy {v['weight_pct']} %, histórico {'pasa' if v['hist']['pasa'] else ('falla 1 criterio' if v['hist'].get('fallos')==1 else 'no pasa')})" for v in cs["items"])
-            + (" (datos antiguos: no se pudo actualizar)" if cs.get("stale") else "") + ".\n\n")
+            + (" (Nasdaq con datos antiguos: no se pudo actualizar)" if cs.get("stale") else "") + ".\n\n")
     (rep / "latest.md").write_text(head + "\n\n".join(weekly[-4:]) + "\n\n" + "\n\n".join(monthly[-3:]) + "\n")
     s = status["capital"]
     print(f"Cartera: capital {s['with_open']} ({s['return_pct']:+.2f} %), caída máx. {s['max_drawdown_realized_pct']} %, "
