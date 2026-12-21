@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T12:44:02+00:00",
+ "generated_utc": "2026-12-21T12:56:06+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -38,8 +38,8 @@
    "entry": "2026-12-17T04:00:00+00:00",
    "entry_price": 7.267632,
    "stop": 6.60954071849297,
-   "r_open": 0.6797962722975552,
-   "price": 7.715,
+   "r_open": 0.6843549104140337,
+   "price": 7.718,
    "kind": "open"
   }
  ],
@@ -243,42 +243,42 @@
  "data": {
   "BTCUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 45124.04,
+   "last_price": 45062.43,
    "ok": true
   },
   "ETHUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 1493.0,
+   "last_price": 1489.55,
    "ok": true
   },
   "BNBUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 440.4,
+   "last_price": 439.1,
    "ok": true
   },
   "SOLUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 57.8,
+   "last_price": 57.64,
    "ok": true
   },
   "XRPUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 0.7571,
+   "last_price": 0.7554,
    "ok": true
   },
   "ADAUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 0.1272,
+   "last_price": 0.1266,
    "ok": true
   },
   "LINKUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 7.715,
+   "last_price": 7.718,
    "ok": true
   },
   "LTCUSDT": {
    "last_candle_utc": "2026-12-21T12:00:00+00:00",
-   "last_price": 41.59,
+   "last_price": 41.46,
    "ok": true
   }
  },
@@ -1483,10 +1483,10 @@
  "indices": {
   "series": "NASDAQCOM (FRED)",
   "forward_start": "2026-12-18",
-  "last_close_date": "2026-12-17",
-  "last_close": 24420.18,
-  "sma200": 25261.68,
-  "stale": true,
+  "last_close_date": "2026-12-18",
+  "last_close": 24888.18,
+  "sma200": 25272.37,
+  "stale": false,
   "strategies": {
    "C": {
     "name": "C · SMA200 + vol 12 %",
@@ -1494,7 +1494,12 @@
     "return_pct": 0.0,
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
-    "curve": []
+    "curve": [
+     [
+      "2026-12-18",
+      100.0
+     ]
+    ]
    },
    "A": {
     "name": "A · SMA200",
@@ -1502,7 +1507,12 @@
     "return_pct": 0.0,
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
-    "curve": []
+    "curve": [
+     [
+      "2026-12-18",
+      100.0
+     ]
+    ]
    },
    "B": {
     "name": "B · gradual 50/100/200",
@@ -1510,22 +1520,31 @@
     "return_pct": 0.0,
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
-    "curve": []
+    "curve": [
+     [
+      "2026-12-18",
+      100.0
+     ]
+    ]
    },
    "BH": {
     "name": "Comprar y mantener",
-    "capital": 100.0,
-    "return_pct": 0.0,
+    "capital": 101.92,
+    "return_pct": 1.92,
     "max_drawdown_pct": 0.0,
     "weight_pct": null,
-    "curve": []
+    "curve": [
+     [
+      "2026-12-18",
+      101.916
+     ]
+    ]
    }
-  },
-  "error": "HTTP Error 403: Forbidden"
+  }
  },
  "candidates": {
   "forward_start": "2026-12-18",
-  "stale": true,
+  "stale": false,
   "items": [
    {
     "id": "N1",
@@ -1541,13 +1560,18 @@
      "bh_maxdd_pct": -77.9,
      "bh_sharpe": 0.58
     },
-    "capital": 99.95,
-    "return_pct": -0.05,
+    "capital": 101.87,
+    "return_pct": 1.87,
     "max_drawdown_pct": 0.0,
     "weight_pct": 100.0,
     "start_weight_pct": 100.0,
-    "last_date": "2026-12-17",
-    "curve": []
+    "last_date": "2026-12-18",
+    "curve": [
+     [
+      "2026-12-18",
+      101.865
+     ]
+    ]
    },
    {
     "id": "E1",
@@ -1563,13 +1587,18 @@
      "bh_maxdd_pct": -77.9,
      "bh_sharpe": 0.57
     },
-    "capital": 99.99,
-    "return_pct": -0.01,
+    "capital": 100.26,
+    "return_pct": 0.26,
     "max_drawdown_pct": 0.0,
-    "weight_pct": 14.2,
+    "weight_pct": 23.0,
     "start_weight_pct": 14.2,
-    "last_date": "2026-12-17",
-    "curve": []
+    "last_date": "2026-12-18",
+    "curve": [
+     [
+      "2026-12-18",
+      100.257
+     ]
+    ]
    },
    {
     "id": "P1",
@@ -1585,13 +1614,18 @@
      "bh_maxdd_pct": -77.9,
      "bh_sharpe": 0.58
     },
-    "capital": 99.98,
-    "return_pct": -0.02,
+    "capital": 100.71,
+    "return_pct": 0.71,
     "max_drawdown_pct": 0.0,
-    "weight_pct": 38.2,
+    "weight_pct": 41.4,
     "start_weight_pct": 38.2,
-    "last_date": "2026-12-17",
-    "curve": []
+    "last_date": "2026-12-18",
+    "curve": [
+     [
+      "2026-12-18",
+      100.712
+     ]
+    ]
    },
    {
     "id": "P2",
@@ -1608,12 +1642,17 @@
      "bh_sharpe": 0.58
     },
     "capital": 100.0,
-    "return_pct": -0.0,
+    "return_pct": 0.0,
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-17",
-    "curve": []
+    "last_date": "2026-12-18",
+    "curve": [
+     [
+      "2026-12-18",
+      100.0
+     ]
+    ]
    },
    {
     "id": "P3",
@@ -1755,7 +1794,6 @@
      ]
     ]
    }
-  ],
-  "error": "HTTP Error 403: Forbidden"
+  ]
  }
 }
