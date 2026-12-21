@@ -1,22 +1,16 @@
-# Paper trading cartera cripto — generado 2026-12-20 23:45 UTC
+# Paper trading cartera cripto — generado 2026-12-21 04:47 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 89.17 (-10.83 %) | realizado 88.05 | caída máx. realizada -18.3 %
-**Operaciones cerradas:** 96 | ganadoras 19 | R total -24.7 | señales descartadas por falta de hueco: 82
-**Posiciones abiertas:** TF BTCUSDT desde 2026-12-17 (+0.2R), TF ETHUSDT desde 2026-12-17 (+1.0R), TF SOLUSDT desde 2026-12-18 (+0.5R), BO LINKUSDT desde 2026-12-17 (+0.9R)
+**Capital (base 100):** 88.76 (-11.24 %) | realizado 88.09 | caída máx. realizada -18.3 %
+**Operaciones cerradas:** 98 | ganadoras 20 | R total -24.6 | señales descartadas por falta de hueco: 82
+**Posiciones abiertas:** TF ETHUSDT desde 2026-12-17 (+0.7R), BO LINKUSDT desde 2026-12-17 (+0.8R)
 
-**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 98.17 (-1.83 %) con objetivo de volatilidad 25 % y 98.1 (-1.90 %) con 60 %; exposición actual 6.8 % / 16.3 %.
+**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 98.09 (-1.91 %) con objetivo de volatilidad 25 % y 97.91 (-2.09 %) con 60 %; exposición actual 7.0 % / 16.9 %.
 
 **Bloque 3 (índice Nasdaq Composite, desde 2026-12-18):** C · SMA200 + vol 12 % 100.0 (+0.00 %, peso hoy 0.0 %) | A · SMA200 100.0 (+0.00 %, peso hoy 0.0 %) | B · gradual 50/100/200 100.0 (+0.00 %, peso hoy 0.0 %) | Comprar y mantener 100.0 (+0.00 %, peso hoy 100 %). Último cierre 2026-12-17 (datos antiguos: no se pudo actualizar).
 
 **Bloque 4 (candidatas en vigilancia, desde 2026-12-18):** N1 · Momentum 12 meses 99.95 (-0.05 %, peso hoy 100.0 %, histórico falla 1 criterio) | E1 · Ensemble diario 99.99 (-0.01 %, peso hoy 14.2 %, histórico pasa) | P1 · Vol-target 15 % 99.98 (-0.02 %, peso hoy 38.2 %, histórico falla 1 criterio) | P2 · Momentum 12m y SMA200 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P3 · BTC momentum 90d + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P4 · ETH momentum 90d + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N3 · BTC tendencia + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N4 · ETH tendencia + vol 100.0 (-0.00 %, peso hoy 0.0 %, histórico pasa) (datos antiguos: no se pudo actualizar).
-
-## Semana 2026-W48 (23/11 a 29/11)
-- Operaciones cerradas: 12 | ganadoras 2 (17%)
-- R total: -3.3
-- Por activo: ADAUSDT 1 ops -0.2R, BNBUSDT 2 ops -0.9R, BTCUSDT 2 ops -0.8R, ETHUSDT 1 ops -0.3R, LINKUSDT 1 ops +0.2R, LTCUSDT 2 ops +0.0R, SOLUSDT 1 ops -0.4R, XRPUSDT 2 ops -0.9R
-- Por estrategia: BO 6 ops -1.7R, TF 6 ops -1.7R
 
 ## Semana 2026-W49 (30/11 a 06/12)
 - Operaciones cerradas: 6 | ganadoras 0 (0%)
@@ -36,6 +30,12 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 - Por activo: ADAUSDT 1 ops +0.8R, BNBUSDT 1 ops -0.3R, BTCUSDT 1 ops -0.6R, ETHUSDT 1 ops -1.0R, SOLUSDT 1 ops -0.6R, XRPUSDT 2 ops -0.9R
 - Por estrategia: BO 3 ops -2.2R, TF 4 ops -0.4R
 
+## Semana 2026-W52 (21/12 a 27/12)
+- Operaciones cerradas: 2 | ganadoras 1 (50%)
+- R total: +0.1
+- Por activo: BTCUSDT 1 ops -0.0R, SOLUSDT 1 ops +0.1R
+- Por estrategia: TF 2 ops +0.1R
+
 ## Mes 2026-10
 - Operaciones cerradas: 35 | ganadoras 5 (14%)
 - R total: -16.4
@@ -49,7 +49,7 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 - Por estrategia: BO 18 ops -9.9R, TF 10 ops -4.5R
 
 ## Mes 2026-12
-- Operaciones cerradas: 20 | ganadoras 3 (15%)
-- R total: -7.7
-- Por activo: ADAUSDT 3 ops +0.1R, BNBUSDT 3 ops -1.2R, BTCUSDT 3 ops -1.3R, ETHUSDT 3 ops -1.6R, LINKUSDT 1 ops -0.8R, SOLUSDT 3 ops -1.5R, XRPUSDT 4 ops -1.6R
-- Por estrategia: BO 14 ops -6.1R, TF 6 ops -1.7R
+- Operaciones cerradas: 22 | ganadoras 4 (18%)
+- R total: -7.6
+- Por activo: ADAUSDT 3 ops +0.1R, BNBUSDT 3 ops -1.2R, BTCUSDT 4 ops -1.3R, ETHUSDT 3 ops -1.6R, LINKUSDT 1 ops -0.8R, SOLUSDT 4 ops -1.3R, XRPUSDT 4 ops -1.6R
+- Por estrategia: BO 14 ops -6.1R, TF 8 ops -1.6R
