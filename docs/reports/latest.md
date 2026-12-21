@@ -1,10 +1,10 @@
-# Paper trading cartera cripto — generado 2026-12-21 04:47 UTC
+# Paper trading cartera cripto — generado 2026-12-21 05:58 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 88.76 (-11.24 %) | realizado 88.09 | caída máx. realizada -18.3 %
+**Capital (base 100):** 88.80 (-11.20 %) | realizado 88.09 | caída máx. realizada -18.3 %
 **Operaciones cerradas:** 98 | ganadoras 20 | R total -24.6 | señales descartadas por falta de hueco: 82
-**Posiciones abiertas:** TF ETHUSDT desde 2026-12-17 (+0.7R), BO LINKUSDT desde 2026-12-17 (+0.8R)
+**Posiciones abiertas:** TF ETHUSDT desde 2026-12-17 (+0.7R), BO LINKUSDT desde 2026-12-17 (+0.9R)
 
 **Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 98.09 (-1.91 %) con objetivo de volatilidad 25 % y 97.91 (-2.09 %) con 60 %; exposición actual 7.0 % / 16.9 %.
 
