@@ -1,10 +1,10 @@
-# Paper trading cartera cripto — generado 2026-12-27 01:44 UTC
+# Paper trading cartera cripto — generado 2026-12-27 04:46 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 89.43 (-10.57 %) | realizado 88.57 | caída máx. realizada -18.3 %
-**Operaciones cerradas:** 100 | ganadoras 22 | R total -23.5 | señales descartadas por falta de hueco: 91
-**Posiciones abiertas:** BO BTCUSDT desde 2026-12-22 (+0.6R), BO ETHUSDT desde 2026-12-22 (+0.5R), BO BNBUSDT desde 2026-12-22 (+0.4R), BO SOLUSDT desde 2026-12-22 (-0.0R), BO XRPUSDT desde 2026-12-22 (+0.6R), BO ADAUSDT desde 2026-12-22 (-0.1R)
+**Capital (base 100):** 89.34 (-10.66 %) | realizado 88.46 | caída máx. realizada -18.3 %
+**Operaciones cerradas:** 102 | ganadoras 22 | R total -23.7 | señales descartadas por falta de hueco: 91
+**Posiciones abiertas:** BO BTCUSDT desde 2026-12-22 (+0.6R), BO ETHUSDT desde 2026-12-22 (+0.4R), BO BNBUSDT desde 2026-12-22 (+0.4R), BO XRPUSDT desde 2026-12-22 (+0.6R)
 
 **Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 97.93 (-2.07 %) con objetivo de volatilidad 25 % y 97.51 (-2.49 %) con 60 %; exposición actual 6.4 % / 15.3 %.
 
@@ -31,10 +31,10 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 - Por estrategia: BO 3 ops -2.2R, TF 4 ops -0.4R
 
 ## Semana 2026-W52 (21/12 a 27/12)
-- Operaciones cerradas: 4 | ganadoras 3 (75%)
-- R total: +1.2
-- Por activo: BTCUSDT 1 ops -0.0R, ETHUSDT 1 ops +0.5R, LINKUSDT 1 ops +0.6R, SOLUSDT 1 ops +0.1R
-- Por estrategia: BO 1 ops +0.6R, TF 3 ops +0.6R
+- Operaciones cerradas: 6 | ganadoras 3 (50%)
+- R total: +0.9
+- Por activo: ADAUSDT 1 ops -0.2R, BTCUSDT 1 ops -0.0R, ETHUSDT 1 ops +0.5R, LINKUSDT 1 ops +0.6R, SOLUSDT 2 ops +0.0R
+- Por estrategia: BO 3 ops +0.3R, TF 3 ops +0.6R
 
 ## Mes 2026-10
 - Operaciones cerradas: 35 | ganadoras 5 (14%)
@@ -49,7 +49,7 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 - Por estrategia: BO 18 ops -9.9R, TF 10 ops -4.5R
 
 ## Mes 2026-12
-- Operaciones cerradas: 24 | ganadoras 6 (25%)
-- R total: -6.6
-- Por activo: ADAUSDT 3 ops +0.1R, BNBUSDT 3 ops -1.2R, BTCUSDT 4 ops -1.3R, ETHUSDT 4 ops -1.0R, LINKUSDT 2 ops -0.2R, SOLUSDT 4 ops -1.3R, XRPUSDT 4 ops -1.6R
-- Por estrategia: BO 15 ops -5.5R, TF 9 ops -1.0R
+- Operaciones cerradas: 26 | ganadoras 6 (23%)
+- R total: -6.8
+- Por activo: ADAUSDT 4 ops -0.1R, BNBUSDT 3 ops -1.2R, BTCUSDT 4 ops -1.3R, ETHUSDT 4 ops -1.0R, LINKUSDT 2 ops -0.2R, SOLUSDT 5 ops -1.4R, XRPUSDT 4 ops -1.6R
+- Por estrategia: BO 17 ops -5.8R, TF 9 ops -1.0R
