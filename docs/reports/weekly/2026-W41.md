@@ -1,4 +1,4 @@
-# Paper trading cartera cripto — generado 2026-12-29 00:46 UTC
+# Paper trading cartera cripto — generado 2026-12-29 03:06 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
