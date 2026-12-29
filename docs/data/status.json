@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T12:47:03+00:00",
+ "generated_utc": "2026-12-29T12:53:17+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -232,22 +232,22 @@
  "data": {
   "BTCUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 48309.72,
+   "last_price": 48378.15,
    "ok": true
   },
   "ETHUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 1548.67,
+   "last_price": 1550.69,
    "ok": true
   },
   "BNBUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 459.2,
+   "last_price": 459.5,
    "ok": true
   },
   "SOLUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 59.52,
+   "last_price": 59.62,
    "ok": true
   },
   "XRPUSDT": {
@@ -257,17 +257,17 @@
   },
   "ADAUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 0.1233,
+   "last_price": 0.1234,
    "ok": true
   },
   "LINKUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 7.539,
+   "last_price": 7.543,
    "ok": true
   },
   "LTCUSDT": {
    "last_candle_utc": "2026-12-29T12:00:00+00:00",
-   "last_price": 40.06,
+   "last_price": 40.03,
    "ok": true
   }
  },
@@ -702,9 +702,9 @@
   ]
  ],
  "btc": {
-  "price": 48309.72,
-  "change_24h_pct": -0.03,
-  "change_7d_pct": 6.82,
+  "price": 48378.15,
+  "change_24h_pct": 0.11,
+  "change_7d_pct": 6.97,
   "sma50": 55094.8,
   "sma200": 68306.75,
   "trend": "bajista"
