@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-30T08:47:10+00:00",
+ "generated_utc": "2026-12-30T12:04:13+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -19,8 +19,8 @@
  "capital": {
   "start": 100.0,
   "realized": 88.52,
-  "with_open": 88.52,
-  "return_pct": -11.48,
+  "with_open": 88.5,
+  "return_pct": -11.5,
   "max_drawdown_realized_pct": -18.31
  },
  "stats": {
@@ -31,7 +31,18 @@
   "profit_factor_R": 0.47,
   "signals_skipped_no_slot": 92
  },
- "open_positions": [],
+ "open_positions": [
+  {
+   "sym": "ETHUSDT",
+   "strat": "TF",
+   "entry": "2026-12-30T11:00:00+00:00",
+   "entry_price": 1581.080145,
+   "stop": 1492.832634496609,
+   "r_open": -0.033543665799912484,
+   "price": 1578.12,
+   "kind": "open"
+  }
+ ],
  "recent_trades": [
   {
    "sym": "LTCUSDT",
@@ -107,8 +118,8 @@
    "exit": "2026-12-27T02:00:00+00:00",
    "exit_price": 0.12564131340060652,
    "reason": "trailing_stop",
-   "r": -0.16024501837079244,
-   "pnl_pct": -0.0801585320652568,
+   "r": -0.16024501837079247,
+   "pnl_pct": -0.08015853206525682,
    "kind": "closed"
   },
   {
@@ -146,8 +157,8 @@
    "exit": "2026-12-21T08:00:00+00:00",
    "exit_price": 1491.7916542193307,
    "reason": "trailing_stop",
-   "r": 0.5223960420987488,
-   "pnl_pct": 0.2607891204897012,
+   "r": 0.5223960420987489,
+   "pnl_pct": 0.26078912048970126,
    "kind": "closed"
   },
   {
@@ -159,8 +170,8 @@
    "exit": "2026-12-21T02:00:00+00:00",
    "exit_price": 45574.75491914907,
    "reason": "trailing_stop",
-   "r": -0.03491154292935055,
-   "pnl_pct": -0.017425407807159943,
+   "r": -0.034911542929350545,
+   "pnl_pct": -0.01742540780715994,
    "kind": "closed"
   },
   {
@@ -172,7 +183,7 @@
    "exit": "2026-12-21T00:00:00+00:00",
    "exit_price": 58.05380905965381,
    "reason": "trailing_stop",
-   "r": 0.1389469078778139,
+   "r": 0.13894690787781389,
    "pnl_pct": 0.06918255798696299,
    "kind": "closed"
   },
@@ -198,8 +209,8 @@
    "exit": "2026-12-20T22:00:00+00:00",
    "exit_price": 0.7696467679422974,
    "reason": "trailing_stop",
-   "r": 0.019430844200396116,
-   "pnl_pct": 0.00974604033297019,
+   "r": 0.019430844200396123,
+   "pnl_pct": 0.009746040332970194,
    "kind": "closed"
   },
   {
@@ -231,43 +242,43 @@
  ],
  "data": {
   "BTCUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 48689.78,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 48657.63,
    "ok": true
   },
   "ETHUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 1575.15,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 1578.12,
    "ok": true
   },
   "BNBUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 460.3,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 461.0,
    "ok": true
   },
   "SOLUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 60.55,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 60.31,
    "ok": true
   },
   "XRPUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 0.7574,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 0.7558,
    "ok": true
   },
   "ADAUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 0.1246,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 0.1247,
    "ok": true
   },
   "LINKUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 7.523,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 7.559,
    "ok": true
   },
   "LTCUSDT": {
-   "last_candle_utc": "2026-12-30T08:00:00+00:00",
-   "last_price": 39.81,
+   "last_candle_utc": "2026-12-30T12:00:00+00:00",
+   "last_price": 39.99,
    "ok": true
   }
  },
@@ -702,9 +713,9 @@
   ]
  ],
  "btc": {
-  "price": 48689.78,
-  "change_24h_pct": -0.0,
-  "change_7d_pct": 2.96,
+  "price": 48657.63,
+  "change_24h_pct": 0.59,
+  "change_7d_pct": 2.99,
   "sma50": 54548.93,
   "sma200": 68229.22,
   "trend": "bajista"
