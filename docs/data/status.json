@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T21:25:45+00:00",
+ "generated_utc": "2026-12-30T00:46:58+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -42,7 +42,7 @@
    "exit": "2026-12-28T07:00:00+00:00",
    "exit_price": 40.61971240526269,
    "reason": "trailing_stop",
-   "r": -0.8864479438378107,
+   "r": -0.8864479438378106,
    "pnl_pct": -0.440979326689196,
    "kind": "closed"
   },
@@ -55,8 +55,8 @@
    "exit": "2026-12-28T06:00:00+00:00",
    "exit_price": 457.00904126017457,
    "reason": "trailing_stop",
-   "r": 0.017641458822650422,
-   "pnl_pct": 0.008787819524356068,
+   "r": 0.01764145882265042,
+   "pnl_pct": 0.008787819524356064,
    "kind": "closed"
   },
   {
@@ -68,8 +68,8 @@
    "exit": "2026-12-28T04:00:00+00:00",
    "exit_price": 1554.2351341132278,
    "reason": "trailing_stop",
-   "r": 0.22415638076397784,
-   "pnl_pct": 0.11178484888262899,
+   "r": 0.2241563807639778,
+   "pnl_pct": 0.11178484888262898,
    "kind": "closed"
   },
   {
@@ -133,8 +133,8 @@
    "exit": "2026-12-21T14:00:00+00:00",
    "exit_price": 7.646377196000392,
    "reason": "trailing_stop",
-   "r": 0.5639017401272587,
-   "pnl_pct": 0.2807772448042409,
+   "r": 0.5639017401272588,
+   "pnl_pct": 0.280777244804241,
    "kind": "closed"
   },
   {
@@ -146,8 +146,8 @@
    "exit": "2026-12-21T08:00:00+00:00",
    "exit_price": 1491.7916542193307,
    "reason": "trailing_stop",
-   "r": 0.5223960420987488,
-   "pnl_pct": 0.2607891204897012,
+   "r": 0.5223960420987489,
+   "pnl_pct": 0.26078912048970126,
    "kind": "closed"
   },
   {
@@ -198,8 +198,8 @@
    "exit": "2026-12-20T22:00:00+00:00",
    "exit_price": 0.7696467679422974,
    "reason": "trailing_stop",
-   "r": 0.019430844200396123,
-   "pnl_pct": 0.009746040332970194,
+   "r": 0.019430844200396116,
+   "pnl_pct": 0.00974604033297019,
    "kind": "closed"
   },
   {
@@ -231,43 +231,43 @@
  ],
  "data": {
   "BTCUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 48023.41,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 48183.26,
    "ok": true
   },
   "ETHUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 1537.36,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 1542.62,
    "ok": true
   },
   "BNBUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 457.8,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 457.5,
    "ok": true
   },
   "SOLUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 59.08,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 59.54,
    "ok": true
   },
   "XRPUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 0.7476,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 0.7512,
    "ok": true
   },
   "ADAUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 0.1226,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 0.1234,
    "ok": true
   },
   "LINKUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 7.393,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 7.419,
    "ok": true
   },
   "LTCUSDT": {
-   "last_candle_utc": "2026-12-29T21:00:00+00:00",
-   "last_price": 39.7,
+   "last_candle_utc": "2026-12-30T00:00:00+00:00",
+   "last_price": 39.43,
    "ok": true
   }
  },
@@ -702,30 +702,30 @@
   ]
  ],
  "btc": {
-  "price": 48023.41,
-  "change_24h_pct": -1.26,
-  "change_7d_pct": -0.04,
-  "sma50": 55094.8,
-  "sma200": 68306.75,
+  "price": 48183.26,
+  "change_24h_pct": -1.55,
+  "change_7d_pct": 1.45,
+  "sma50": 54548.93,
+  "sma200": 68229.22,
   "trend": "bajista"
  },
  "daily_ensemble": {
   "vol25": {
-   "capital": 97.83,
-   "return_pct": -2.17,
-   "max_drawdown_pct": -5.85,
-   "exposure_pct": 3.1,
+   "capital": 97.77,
+   "return_pct": -2.23,
+   "max_drawdown_pct": -5.9,
+   "exposure_pct": 1.7,
    "weights_pct": {
     "BTCUSDT": 0.4,
-    "ETHUSDT": 0.92,
+    "ETHUSDT": 0.46,
     "BNBUSDT": 0.89,
-    "SOLUSDT": 0.43,
+    "SOLUSDT": 0.0,
     "XRPUSDT": 0.0,
     "ADAUSDT": 0.0,
-    "LINKUSDT": 0.51,
+    "LINKUSDT": 0.0,
     "LTCUSDT": 0.0
    },
-   "last_day": "2026-12-28T00:00:00+00:00",
+   "last_day": "2026-12-29T00:00:00+00:00",
    "curve": [
     [
      "2026-09-17T00:00:00+00:00",
@@ -1138,25 +1138,29 @@
     [
      "2026-12-28T00:00:00+00:00",
      97.834
+    ],
+    [
+     "2026-12-29T00:00:00+00:00",
+     97.774
     ]
    ]
   },
   "vol60": {
-   "capital": 97.28,
-   "return_pct": -2.72,
-   "max_drawdown_pct": -10.42,
-   "exposure_pct": 7.5,
+   "capital": 97.14,
+   "return_pct": -2.86,
+   "max_drawdown_pct": -10.55,
+   "exposure_pct": 4.2,
    "weights_pct": {
     "BTCUSDT": 0.95,
-    "ETHUSDT": 2.21,
+    "ETHUSDT": 1.1,
     "BNBUSDT": 2.13,
-    "SOLUSDT": 1.03,
+    "SOLUSDT": 0.0,
     "XRPUSDT": 0.0,
     "ADAUSDT": 0.0,
-    "LINKUSDT": 1.23,
+    "LINKUSDT": 0.0,
     "LTCUSDT": 0.0
    },
-   "last_day": "2026-12-28T00:00:00+00:00",
+   "last_day": "2026-12-29T00:00:00+00:00",
    "curve": [
     [
      "2026-09-17T00:00:00+00:00",
@@ -1569,6 +1573,10 @@
     [
      "2026-12-28T00:00:00+00:00",
      97.285
+    ],
+    [
+     "2026-12-29T00:00:00+00:00",
+     97.142
     ]
    ]
   }
@@ -1926,7 +1934,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-28",
+    "last_date": "2026-12-29",
     "curve": [
      [
       "2026-12-18",
@@ -1970,6 +1978,10 @@
      ],
      [
       "2026-12-28",
+      100.0
+     ],
+     [
+      "2026-12-29",
       100.0
      ]
     ]
@@ -1993,7 +2005,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-28",
+    "last_date": "2026-12-29",
     "curve": [
      [
       "2026-12-18",
@@ -2037,6 +2049,10 @@
      ],
      [
       "2026-12-28",
+      100.0
+     ],
+     [
+      "2026-12-29",
       100.0
      ]
     ]
@@ -2060,7 +2076,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-28",
+    "last_date": "2026-12-29",
     "curve": [
      [
       "2026-12-18",
@@ -2104,6 +2120,10 @@
      ],
      [
       "2026-12-28",
+      100.0
+     ],
+     [
+      "2026-12-29",
       100.0
      ]
     ]
@@ -2127,7 +2147,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-28",
+    "last_date": "2026-12-29",
     "curve": [
      [
       "2026-12-18",
@@ -2171,6 +2191,10 @@
      ],
      [
       "2026-12-28",
+      100.0
+     ],
+     [
+      "2026-12-29",
       100.0
      ]
     ]
