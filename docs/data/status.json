@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-30T19:47:20+00:00",
+ "generated_utc": "2026-12-31T00:46:51+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -19,8 +19,8 @@
  "capital": {
   "start": 100.0,
   "realized": 88.52,
-  "with_open": 88.13,
-  "return_pct": -11.87,
+  "with_open": 89.31,
+  "return_pct": -10.69,
   "max_drawdown_realized_pct": -18.31
  },
  "stats": {
@@ -38,8 +38,8 @@
    "entry": "2026-12-30T15:00:00+00:00",
    "entry_price": 49145.30037,
    "stop": 46399.45681805986,
-   "r_open": -0.2702595235171563,
-   "price": 48403.21,
+   "r_open": 0.66432030649056,
+   "price": 50969.42,
    "kind": "open"
   },
   {
@@ -48,8 +48,8 @@
    "entry": "2026-12-30T11:00:00+00:00",
    "entry_price": 1581.080145,
    "stop": 1492.832634496609,
-   "r_open": -0.2532665779749229,
-   "price": 1558.73,
+   "r_open": 0.5306648848547488,
+   "price": 1627.91,
    "kind": "open"
   },
   {
@@ -58,8 +58,8 @@
    "entry": "2026-12-30T13:00:00+00:00",
    "entry_price": 0.1250625,
    "stop": 0.11838691042105047,
-   "r_open": -0.35390132542746205,
-   "price": 0.1227,
+   "r_open": 0.6048154926617499,
+   "price": 0.1291,
    "kind": "open"
   }
  ],
@@ -86,8 +86,8 @@
    "exit": "2026-12-28T06:00:00+00:00",
    "exit_price": 457.00904126017457,
    "reason": "trailing_stop",
-   "r": 0.01764145882265042,
-   "pnl_pct": 0.008787819524356064,
+   "r": 0.017641458822650422,
+   "pnl_pct": 0.008787819524356068,
    "kind": "closed"
   },
   {
@@ -190,8 +190,8 @@
    "exit": "2026-12-21T02:00:00+00:00",
    "exit_price": 45574.75491914907,
    "reason": "trailing_stop",
-   "r": -0.034911542929350545,
-   "pnl_pct": -0.01742540780715994,
+   "r": -0.03491154292935055,
+   "pnl_pct": -0.017425407807159943,
    "kind": "closed"
   },
   {
@@ -216,8 +216,8 @@
    "exit": "2026-12-20T22:00:00+00:00",
    "exit_price": 0.13041189000110706,
    "reason": "trailing_stop",
-   "r": 0.8188789248982038,
-   "pnl_pct": 0.41068978829504404,
+   "r": 0.8188789248982037,
+   "pnl_pct": 0.41068978829504393,
    "kind": "closed"
   },
   {
@@ -229,8 +229,8 @@
    "exit": "2026-12-20T22:00:00+00:00",
    "exit_price": 0.7696467679422974,
    "reason": "trailing_stop",
-   "r": 0.01943084420039612,
-   "pnl_pct": 0.009746040332970194,
+   "r": 0.019430844200396116,
+   "pnl_pct": 0.00974604033297019,
    "kind": "closed"
   },
   {
@@ -262,43 +262,43 @@
  ],
  "data": {
   "BTCUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 48403.21,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 50969.42,
    "ok": true
   },
   "ETHUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 1558.73,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 1627.91,
    "ok": true
   },
   "BNBUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 455.6,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 468.7,
    "ok": true
   },
   "SOLUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 58.8,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 61.29,
    "ok": true
   },
   "XRPUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 0.745,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 0.7666,
    "ok": true
   },
   "ADAUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 0.1227,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 0.1291,
    "ok": true
   },
   "LINKUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 7.362,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 7.793,
    "ok": true
   },
   "LTCUSDT": {
-   "last_candle_utc": "2026-12-30T19:00:00+00:00",
-   "last_price": 39.33,
+   "last_candle_utc": "2026-12-31T00:00:00+00:00",
+   "last_price": 40.51,
    "ok": true
   }
  },
@@ -733,30 +733,30 @@
   ]
  ],
  "btc": {
-  "price": 48403.21,
-  "change_24h_pct": 1.16,
-  "change_7d_pct": 2.8,
-  "sma50": 54548.93,
-  "sma200": 68229.22,
+  "price": 50969.42,
+  "change_24h_pct": 5.76,
+  "change_7d_pct": 8.39,
+  "sma50": 54073.01,
+  "sma200": 68156.93,
   "trend": "bajista"
  },
  "daily_ensemble": {
   "vol25": {
-   "capital": 97.77,
-   "return_pct": -2.23,
+   "capital": 97.82,
+   "return_pct": -2.18,
    "max_drawdown_pct": -5.9,
-   "exposure_pct": 1.7,
+   "exposure_pct": 3.8,
    "weights_pct": {
-    "BTCUSDT": 0.4,
-    "ETHUSDT": 0.46,
-    "BNBUSDT": 0.89,
-    "SOLUSDT": 0.0,
+    "BTCUSDT": 1.17,
+    "ETHUSDT": 1.35,
+    "BNBUSDT": 0.88,
+    "SOLUSDT": 0.43,
     "XRPUSDT": 0.0,
     "ADAUSDT": 0.0,
     "LINKUSDT": 0.0,
     "LTCUSDT": 0.0
    },
-   "last_day": "2026-12-29T00:00:00+00:00",
+   "last_day": "2026-12-30T00:00:00+00:00",
    "curve": [
     [
      "2026-09-17T00:00:00+00:00",
@@ -1173,25 +1173,29 @@
     [
      "2026-12-29T00:00:00+00:00",
      97.774
+    ],
+    [
+     "2026-12-30T00:00:00+00:00",
+     97.817
     ]
    ]
   },
   "vol60": {
-   "capital": 97.14,
-   "return_pct": -2.86,
+   "capital": 97.24,
+   "return_pct": -2.76,
    "max_drawdown_pct": -10.55,
-   "exposure_pct": 4.2,
+   "exposure_pct": 9.2,
    "weights_pct": {
-    "BTCUSDT": 0.95,
-    "ETHUSDT": 1.1,
-    "BNBUSDT": 2.13,
-    "SOLUSDT": 0.0,
+    "BTCUSDT": 2.82,
+    "ETHUSDT": 3.24,
+    "BNBUSDT": 2.12,
+    "SOLUSDT": 1.03,
     "XRPUSDT": 0.0,
     "ADAUSDT": 0.0,
     "LINKUSDT": 0.0,
     "LTCUSDT": 0.0
    },
-   "last_day": "2026-12-29T00:00:00+00:00",
+   "last_day": "2026-12-30T00:00:00+00:00",
    "curve": [
     [
      "2026-09-17T00:00:00+00:00",
@@ -1608,6 +1612,10 @@
     [
      "2026-12-29T00:00:00+00:00",
      97.142
+    ],
+    [
+     "2026-12-30T00:00:00+00:00",
+     97.245
     ]
    ]
   }
@@ -1997,7 +2005,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-29",
+    "last_date": "2026-12-30",
     "curve": [
      [
       "2026-12-18",
@@ -2045,6 +2053,10 @@
      ],
      [
       "2026-12-29",
+      100.0
+     ],
+     [
+      "2026-12-30",
       100.0
      ]
     ]
@@ -2068,7 +2080,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-29",
+    "last_date": "2026-12-30",
     "curve": [
      [
       "2026-12-18",
@@ -2116,6 +2128,10 @@
      ],
      [
       "2026-12-29",
+      100.0
+     ],
+     [
+      "2026-12-30",
       100.0
      ]
     ]
@@ -2139,7 +2155,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-29",
+    "last_date": "2026-12-30",
     "curve": [
      [
       "2026-12-18",
@@ -2187,6 +2203,10 @@
      ],
      [
       "2026-12-29",
+      100.0
+     ],
+     [
+      "2026-12-30",
       100.0
      ]
     ]
@@ -2210,7 +2230,7 @@
     "max_drawdown_pct": 0.0,
     "weight_pct": 0.0,
     "start_weight_pct": 0.0,
-    "last_date": "2026-12-29",
+    "last_date": "2026-12-30",
     "curve": [
      [
       "2026-12-18",
@@ -2258,6 +2278,10 @@
      ],
      [
       "2026-12-29",
+      100.0
+     ],
+     [
+      "2026-12-30",
       100.0
      ]
     ]
