@@ -1,10 +1,10 @@
-# Paper trading cartera cripto — generado 2026-12-31 12:47 UTC
+# Paper trading cartera cripto — generado 2026-12-31 16:47 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 89.57 (-10.43 %) | realizado 88.52 | caída máx. realizada -18.3 %
+**Capital (base 100):** 87.78 (-12.22 %) | realizado 88.52 | caída máx. realizada -18.3 %
 **Operaciones cerradas:** 107 | ganadoras 26 | R total -23.6 | señales descartadas por falta de hueco: 102
-**Posiciones abiertas:** BO BTCUSDT desde 2026-12-30 (+0.7R), TF ETHUSDT desde 2026-12-30 (+0.7R), TF BNBUSDT desde 2026-12-31 (+0.2R), TF SOLUSDT desde 2026-12-31 (+0.2R), BO XRPUSDT desde 2026-12-31 (-0.1R), TF ADAUSDT desde 2026-12-30 (+0.8R)
+**Posiciones abiertas:** BO BTCUSDT desde 2026-12-30 (+0.0R), TF ETHUSDT desde 2026-12-30 (+0.1R), TF BNBUSDT desde 2026-12-31 (-0.5R), TF SOLUSDT desde 2026-12-31 (-0.6R), BO XRPUSDT desde 2026-12-31 (-0.6R), TF ADAUSDT desde 2026-12-30 (-0.0R)
 
 **Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 97.82 (-2.18 %) con objetivo de volatilidad 25 % y 97.24 (-2.76 %) con 60 %; exposición actual 3.8 % / 9.2 %.
 
