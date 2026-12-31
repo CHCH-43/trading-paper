@@ -1,16 +1,16 @@
-# Paper trading cartera cripto — generado 2026-12-31 01:11 UTC
+# Paper trading cartera cripto — generado 2026-12-31 04:46 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
-**Capital (base 100):** 89.74 (-10.26 %) | realizado 88.52 | caída máx. realizada -18.3 %
-**Operaciones cerradas:** 107 | ganadoras 26 | R total -23.6 | señales descartadas por falta de hueco: 99
-**Posiciones abiertas:** BO BTCUSDT desde 2026-12-30 (+0.8R), TF ETHUSDT desde 2026-12-30 (+0.8R), TF BNBUSDT desde 2026-12-31 (+0.1R), TF SOLUSDT desde 2026-12-31 (+0.1R), BO XRPUSDT desde 2026-12-31 (+0.1R), TF ADAUSDT desde 2026-12-30 (+0.9R)
+**Capital (base 100):** 89.55 (-10.45 %) | realizado 88.52 | caída máx. realizada -18.3 %
+**Operaciones cerradas:** 107 | ganadoras 26 | R total -23.6 | señales descartadas por falta de hueco: 101
+**Posiciones abiertas:** BO BTCUSDT desde 2026-12-30 (+0.8R), TF ETHUSDT desde 2026-12-30 (+0.7R), TF BNBUSDT desde 2026-12-31 (+0.2R), TF SOLUSDT desde 2026-12-31 (-0.1R), BO XRPUSDT desde 2026-12-31 (+0.0R), TF ADAUSDT desde 2026-12-30 (+0.7R)
 
 **Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 97.82 (-2.18 %) con objetivo de volatilidad 25 % y 97.24 (-2.76 %) con 60 %; exposición actual 3.8 % / 9.2 %.
 
-**Bloque 3 (índice Nasdaq Composite, desde 2026-12-18):** C · SMA200 + vol 12 % 100.0 (+0.00 %, peso hoy 0.0 %) | A · SMA200 100.0 (+0.00 %, peso hoy 0.0 %) | B · gradual 50/100/200 99.47 (-0.53 %, peso hoy 33.3 %) | Comprar y mantener 102.11 (+2.11 %, peso hoy 100 %). Último cierre 2026-12-29.
+**Bloque 3 (índice Nasdaq Composite, desde 2026-12-18):** C · SMA200 + vol 12 % 100.0 (+0.00 %, peso hoy 0.0 %) | A · SMA200 100.0 (+0.00 %, peso hoy 0.0 %) | B · gradual 50/100/200 99.19 (-0.81 %, peso hoy 0.0 %) | Comprar y mantener 101.27 (+1.27 %, peso hoy 100 %). Último cierre 2026-12-30.
 
-**Bloque 4 (candidatas en vigilancia, desde 2026-12-18):** N1 · Momentum 12 meses 102.06 (+2.06 %, peso hoy 100.0 %, histórico falla 1 criterio) | E1 · Ensemble diario 100.3 (+0.30 %, peso hoy 15.8 %, histórico pasa) | P1 · Vol-target 15 % 100.8 (+0.80 %, peso hoy 42.7 %, histórico falla 1 criterio) | P2 · Momentum 12m y SMA200 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P3 · BTC momentum 90d + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P4 · ETH momentum 90d + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N3 · BTC tendencia + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N4 · ETH tendencia + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico pasa).
+**Bloque 4 (candidatas en vigilancia, desde 2026-12-18):** N1 · Momentum 12 meses 101.22 (+1.22 %, peso hoy 100.0 %, histórico falla 1 criterio) | E1 · Ensemble diario 100.17 (+0.17 %, peso hoy 16.1 %, histórico pasa) | P1 · Vol-target 15 % 100.44 (+0.44 %, peso hoy 43.6 %, histórico falla 1 criterio) | P2 · Momentum 12m y SMA200 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P3 · BTC momentum 90d + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | P4 · ETH momentum 90d + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N3 · BTC tendencia + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico falla 1 criterio) | N4 · ETH tendencia + vol 100.0 (+0.00 %, peso hoy 0.0 %, histórico pasa).
 
 ## Semana 2026-W50 (07/12 a 13/12)
 - Operaciones cerradas: 7 | ganadoras 1 (14%)
