@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T16:47:02+00:00",
+ "generated_utc": "2027-01-01T16:52:04+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -19,8 +19,8 @@
  "capital": {
   "start": 100.0,
   "realized": 88.34,
-  "with_open": 88.5,
-  "return_pct": -11.5,
+  "with_open": 88.54,
+  "return_pct": -11.46,
   "max_drawdown_realized_pct": -18.31
  },
  "stats": {
@@ -38,8 +38,8 @@
    "entry": "2026-12-30T11:00:00+00:00",
    "entry_price": 1581.080145,
    "stop": 1492.832634496609,
-   "r_open": 0.3699804653270706,
-   "price": 1613.73,
+   "r_open": 0.38595825316444987,
+   "price": 1615.14,
    "kind": "open"
   },
   {
@@ -48,8 +48,8 @@
    "entry": "2026-12-31T01:00:00+00:00",
    "entry_price": 61.540755,
    "stop": 57.64244519153361,
-   "r_open": -0.22849774485995145,
-   "price": 60.65,
+   "r_open": -0.2079760305964382,
+   "price": 60.73,
    "kind": "open"
   },
   {
@@ -58,8 +58,8 @@
    "entry": "2026-12-31T01:00:00+00:00",
    "entry_price": 0.7681839,
    "stop": 0.7174597252267616,
-   "r_open": -0.36637165775646424,
-   "price": 0.7496,
+   "r_open": -0.3506000852552595,
+   "price": 0.7504,
    "kind": "open"
   },
   {
@@ -68,8 +68,8 @@
    "entry": "2026-12-30T13:00:00+00:00",
    "entry_price": 0.1250625,
    "stop": 0.11838691042105047,
-   "r_open": 0.5898355423791076,
-   "price": 0.129,
+   "r_open": 0.6197954429443964,
+   "price": 0.1292,
    "kind": "open"
   }
  ],
@@ -273,42 +273,42 @@
  "data": {
   "BTCUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 49073.68,
+   "last_price": 49102.4,
    "ok": true
   },
   "ETHUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 1613.73,
+   "last_price": 1615.14,
    "ok": true
   },
   "BNBUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 463.3,
+   "last_price": 463.9,
    "ok": true
   },
   "SOLUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 60.65,
+   "last_price": 60.73,
    "ok": true
   },
   "XRPUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 0.7496,
+   "last_price": 0.7504,
    "ok": true
   },
   "ADAUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 0.129,
+   "last_price": 0.1292,
    "ok": true
   },
   "LINKUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 7.541,
+   "last_price": 7.543,
    "ok": true
   },
   "LTCUSDT": {
    "last_candle_utc": "2027-01-01T16:00:00+00:00",
-   "last_price": 40.34,
+   "last_price": 40.32,
    "ok": true
   }
  },
@@ -751,9 +751,9 @@
   ]
  ],
  "btc": {
-  "price": 49073.68,
-  "change_24h_pct": -0.19,
-  "change_7d_pct": -0.94,
+  "price": 49102.4,
+  "change_24h_pct": -0.13,
+  "change_7d_pct": -0.88,
   "sma50": 53580.36,
   "sma200": 68075.11,
   "trend": "bajista"
