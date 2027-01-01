@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T20:46:47+00:00",
+ "generated_utc": "2027-01-01T23:55:43+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -18,39 +18,33 @@
  },
  "capital": {
   "start": 100.0,
-  "realized": 88.34,
-  "with_open": 88.3,
-  "return_pct": -11.7,
-  "max_drawdown_realized_pct": -18.31
+  "realized": 87.66,
+  "with_open": 87.66,
+  "return_pct": -12.34,
+  "max_drawdown_realized_pct": -18.33
  },
  "stats": {
-  "closed_taken": 109,
+  "closed_taken": 113,
   "wins": 27,
-  "win_rate_pct": 24.8,
-  "r_total": -24.02,
-  "profit_factor_R": 0.46,
+  "win_rate_pct": 23.9,
+  "r_total": -25.55,
+  "profit_factor_R": 0.45,
   "signals_skipped_no_slot": 102
  },
- "open_positions": [
+ "open_positions": [],
+ "recent_trades": [
   {
-   "sym": "ETHUSDT",
+   "sym": "ADAUSDT",
    "strat": "TF",
-   "entry": "2026-12-30T11:00:00+00:00",
-   "entry_price": 1581.080145,
-   "stop": 1492.832634496609,
-   "r_open": 0.2992702553233534,
-   "price": 1607.49,
-   "kind": "open"
-  },
-  {
-   "sym": "SOLUSDT",
-   "strat": "TF",
-   "entry": "2026-12-31T01:00:00+00:00",
-   "entry_price": 61.540755,
-   "stop": 57.64244519153361,
-   "r_open": -0.26697595910403926,
-   "price": 60.5,
-   "kind": "open"
+   "entry": "2026-12-30T13:00:00+00:00",
+   "entry_price": 0.1250625,
+   "stop": 0.11838691042105047,
+   "exit": "2027-01-01T21:00:00+00:00",
+   "exit_price": 0.12306294616978632,
+   "reason": "trailing_stop",
+   "r": -0.31796693779330276,
+   "pnl_pct": -0.1602761812015945,
+   "kind": "closed"
   },
   {
    "sym": "XRPUSDT",
@@ -58,22 +52,39 @@
    "entry": "2026-12-31T01:00:00+00:00",
    "entry_price": 0.7681839,
    "stop": 0.7174597252267616,
-   "r_open": -0.38805756994562296,
-   "price": 0.7485,
-   "kind": "open"
+   "exit": "2027-01-01T21:00:00+00:00",
+   "exit_price": 0.7365159699367002,
+   "reason": "trailing_stop",
+   "r": -0.6388363374682792,
+   "pnl_pct": -0.3209817827139953,
+   "kind": "closed"
   },
   {
-   "sym": "ADAUSDT",
+   "sym": "SOLUSDT",
    "strat": "TF",
-   "entry": "2026-12-30T13:00:00+00:00",
-   "entry_price": 0.1250625,
-   "stop": 0.11838691042105047,
-   "r_open": 0.2602766361609393,
-   "price": 0.1268,
-   "kind": "open"
-  }
- ],
- "recent_trades": [
+   "entry": "2026-12-31T01:00:00+00:00",
+   "entry_price": 61.540755,
+   "stop": 57.64244519153361,
+   "exit": "2027-01-01T21:00:00+00:00",
+   "exit_price": 59.68945561682992,
+   "reason": "trailing_stop",
+   "r": -0.49020958637936,
+   "pnl_pct": -0.24569945961970277,
+   "kind": "closed"
+  },
+  {
+   "sym": "ETHUSDT",
+   "strat": "TF",
+   "entry": "2026-12-30T11:00:00+00:00",
+   "entry_price": 1581.080145,
+   "stop": 1492.832634496609,
+   "exit": "2027-01-01T21:00:00+00:00",
+   "exit_price": 1575.3932410972466,
+   "reason": "trailing_stop",
+   "r": -0.08229464040882514,
+   "pnl_pct": -0.04123014442810603,
+   "kind": "closed"
+  },
   {
    "sym": "BTCUSDT",
    "strat": "BO",
@@ -109,8 +120,8 @@
    "exit": "2026-12-28T07:00:00+00:00",
    "exit_price": 40.61971240526269,
    "reason": "trailing_stop",
-   "r": -0.8864479438378107,
-   "pnl_pct": -0.440979326689196,
+   "r": -0.8864479438378108,
+   "pnl_pct": -0.4409793266891961,
    "kind": "closed"
   },
   {
@@ -148,7 +159,7 @@
    "exit": "2026-12-28T03:00:00+00:00",
    "exit_price": 48425.257971233485,
    "reason": "trailing_stop",
-   "r": 0.3530903728385414,
+   "r": 0.35309037283854144,
    "pnl_pct": 0.17639371543196944,
    "kind": "closed"
   },
@@ -174,8 +185,8 @@
    "exit": "2026-12-27T02:00:00+00:00",
    "exit_price": 0.12564131340060652,
    "reason": "trailing_stop",
-   "r": -0.1602450183707925,
-   "pnl_pct": -0.08015853206525683,
+   "r": -0.16024501837079247,
+   "pnl_pct": -0.08015853206525682,
    "kind": "closed"
   },
   {
@@ -187,8 +198,8 @@
    "exit": "2026-12-27T02:00:00+00:00",
    "exit_price": 59.51794757549948,
    "reason": "trailing_stop",
-   "r": -0.08987909067809283,
-   "pnl_pct": -0.04493954533904641,
+   "r": -0.08987909067809281,
+   "pnl_pct": -0.044939545339046406,
    "kind": "closed"
   },
   {
@@ -200,8 +211,8 @@
    "exit": "2026-12-21T14:00:00+00:00",
    "exit_price": 7.646377196000392,
    "reason": "trailing_stop",
-   "r": 0.5639017401272588,
-   "pnl_pct": 0.280777244804241,
+   "r": 0.5639017401272587,
+   "pnl_pct": 0.2807772448042409,
    "kind": "closed"
   },
   {
@@ -216,99 +227,47 @@
    "r": 0.5223960420987488,
    "pnl_pct": 0.2607891204897012,
    "kind": "closed"
-  },
-  {
-   "sym": "BTCUSDT",
-   "strat": "TF",
-   "entry": "2026-12-17T13:00:00+00:00",
-   "entry_price": 45630.04362,
-   "stop": 42740.92880848361,
-   "exit": "2026-12-21T02:00:00+00:00",
-   "exit_price": 45574.75491914907,
-   "reason": "trailing_stop",
-   "r": -0.03491154292935055,
-   "pnl_pct": -0.017425407807159943,
-   "kind": "closed"
-  },
-  {
-   "sym": "SOLUSDT",
-   "strat": "TF",
-   "entry": "2026-12-18T18:00:00+00:00",
-   "entry_price": 57.39868499999999,
-   "stop": 53.101574256670546,
-   "exit": "2026-12-21T00:00:00+00:00",
-   "exit_price": 58.05380905965381,
-   "reason": "trailing_stop",
-   "r": 0.1389469078778139,
-   "pnl_pct": 0.06918255798696299,
-   "kind": "closed"
-  },
-  {
-   "sym": "ADAUSDT",
-   "strat": "TF",
-   "entry": "2026-12-17T06:00:00+00:00",
-   "entry_price": 0.12386189999999998,
-   "stop": 0.11602242835661387,
-   "exit": "2026-12-20T22:00:00+00:00",
-   "exit_price": 0.13041189000110706,
-   "reason": "trailing_stop",
-   "r": 0.8188789248982037,
-   "pnl_pct": 0.41068978829504393,
-   "kind": "closed"
-  },
-  {
-   "sym": "XRPUSDT",
-   "strat": "TF",
-   "entry": "2026-12-17T12:00:00+00:00",
-   "entry_price": 0.76808385,
-   "stop": 0.7272584918130984,
-   "exit": "2026-12-20T22:00:00+00:00",
-   "exit_price": 0.7696467679422974,
-   "reason": "trailing_stop",
-   "r": 0.019430844200396123,
-   "pnl_pct": 0.009746040332970194,
-   "kind": "closed"
   }
  ],
  "data": {
   "BTCUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 48925.97,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 47369.63,
    "ok": true
   },
   "ETHUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 1607.49,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 1549.52,
    "ok": true
   },
   "BNBUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 463.1,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 449.9,
    "ok": true
   },
   "SOLUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 60.5,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 58.59,
    "ok": true
   },
   "XRPUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 0.7485,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 0.7296,
    "ok": true
   },
   "ADAUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 0.1268,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 0.1227,
    "ok": true
   },
   "LINKUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 7.489,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 7.212,
    "ok": true
   },
   "LTCUSDT": {
-   "last_candle_utc": "2027-01-01T20:00:00+00:00",
-   "last_price": 40.55,
+   "last_candle_utc": "2027-01-01T23:00:00+00:00",
+   "last_price": 39.22,
    "ok": true
   }
  },
@@ -748,12 +707,28 @@
   [
    "2027-01-01T14:00:00+00:00",
    88.339
+  ],
+  [
+   "2027-01-01T21:00:00+00:00",
+   88.302
+  ],
+  [
+   "2027-01-01T21:00:00+00:00",
+   88.086
+  ],
+  [
+   "2027-01-01T21:00:00+00:00",
+   87.803
+  ],
+  [
+   "2027-01-01T21:00:00+00:00",
+   87.662
   ]
  ],
  "btc": {
-  "price": 48925.97,
-  "change_24h_pct": -0.73,
-  "change_7d_pct": -0.96,
+  "price": 47369.63,
+  "change_24h_pct": -4.08,
+  "change_7d_pct": -5.08,
   "sma50": 53580.36,
   "sma200": 68075.11,
   "trend": "bajista"
