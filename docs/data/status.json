@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T08:46:55+00:00",
+ "generated_utc": "2027-01-02T12:46:58+00:00",
  "forward_start_utc": "2026-09-16T21:00:00+00:00",
  "rules": {
   "risk_pct": 0.5,
@@ -68,8 +68,8 @@
    "exit": "2027-01-01T21:00:00+00:00",
    "exit_price": 59.68945561682992,
    "reason": "trailing_stop",
-   "r": -0.4902095863793601,
-   "pnl_pct": -0.24569945961970277,
+   "r": -0.49020958637935996,
+   "pnl_pct": -0.24569945961970271,
    "kind": "closed"
   },
   {
@@ -120,7 +120,7 @@
    "exit": "2026-12-28T07:00:00+00:00",
    "exit_price": 40.61971240526269,
    "reason": "trailing_stop",
-   "r": -0.8864479438378106,
+   "r": -0.8864479438378107,
    "pnl_pct": -0.440979326689196,
    "kind": "closed"
   },
@@ -146,8 +146,8 @@
    "exit": "2026-12-28T04:00:00+00:00",
    "exit_price": 1554.2351341132278,
    "reason": "trailing_stop",
-   "r": 0.2241563807639778,
-   "pnl_pct": 0.11178484888262898,
+   "r": 0.22415638076397784,
+   "pnl_pct": 0.11178484888262899,
    "kind": "closed"
   },
   {
@@ -185,8 +185,8 @@
    "exit": "2026-12-27T02:00:00+00:00",
    "exit_price": 0.12564131340060652,
    "reason": "trailing_stop",
-   "r": -0.16024501837079247,
-   "pnl_pct": -0.08015853206525682,
+   "r": -0.16024501837079244,
+   "pnl_pct": -0.0801585320652568,
    "kind": "closed"
   },
   {
@@ -198,8 +198,8 @@
    "exit": "2026-12-27T02:00:00+00:00",
    "exit_price": 59.51794757549948,
    "reason": "trailing_stop",
-   "r": -0.08987909067809283,
-   "pnl_pct": -0.04493954533904641,
+   "r": -0.08987909067809284,
+   "pnl_pct": -0.04493954533904642,
    "kind": "closed"
   },
   {
@@ -211,8 +211,8 @@
    "exit": "2026-12-21T14:00:00+00:00",
    "exit_price": 7.646377196000392,
    "reason": "trailing_stop",
-   "r": 0.5639017401272588,
-   "pnl_pct": 0.280777244804241,
+   "r": 0.5639017401272587,
+   "pnl_pct": 0.2807772448042409,
    "kind": "closed"
   },
   {
@@ -224,50 +224,50 @@
    "exit": "2026-12-21T08:00:00+00:00",
    "exit_price": 1491.7916542193307,
    "reason": "trailing_stop",
-   "r": 0.5223960420987489,
-   "pnl_pct": 0.26078912048970126,
+   "r": 0.5223960420987488,
+   "pnl_pct": 0.2607891204897012,
    "kind": "closed"
   }
  ],
  "data": {
   "BTCUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 46852.09,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 46998.33,
    "ok": true
   },
   "ETHUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 1521.85,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 1525.69,
    "ok": true
   },
   "BNBUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 445.7,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 448.2,
    "ok": true
   },
   "SOLUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 57.37,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 57.47,
    "ok": true
   },
   "XRPUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 0.7158,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 0.7209,
    "ok": true
   },
   "ADAUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 0.1177,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 0.1181,
    "ok": true
   },
   "LINKUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 7.047,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 7.051,
    "ok": true
   },
   "LTCUSDT": {
-   "last_candle_utc": "2027-01-02T08:00:00+00:00",
-   "last_price": 38.09,
+   "last_candle_utc": "2027-01-02T12:00:00+00:00",
+   "last_price": 38.64,
    "ok": true
   }
  },
@@ -726,9 +726,9 @@
   ]
  ],
  "btc": {
-  "price": 46852.09,
-  "change_24h_pct": -5.14,
-  "change_7d_pct": -4.66,
+  "price": 46998.33,
+  "change_24h_pct": -4.83,
+  "change_7d_pct": -4.59,
   "sma50": 53098.78,
   "sma200": 67980.38,
   "trend": "bajista"
