@@ -1,4 +1,4 @@
-# Paper trading cartera cripto — generado 2027-01-01 23:55 UTC
+# Paper trading cartera cripto — generado 2027-01-02 04:47 UTC
 
 Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 1h, riesgo 0,5 %, máx. 6 abiertas. Sin dinero real.
 
@@ -6,7 +6,7 @@ Inicio forward test: 2026-09-16 21:00 UTC | Reglas congeladas: 8 activos, TF+BO 
 **Operaciones cerradas:** 113 | ganadoras 27 | R total -25.5 | señales descartadas por falta de hueco: 102
 **Posiciones abiertas:** ninguna
 
-**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 97.8 (-2.20 %) con objetivo de volatilidad 25 % y 97.2 (-2.80 %) con 60 %; exposición actual 3.4 % / 8.2 %.
+**Bloque 2 (ensemble diario, réplica Zarattini et al.):** capital 97.68 (-2.32 %) con objetivo de volatilidad 25 % y 96.93 (-3.07 %) con 60 %; exposición actual 1.3 % / 3.1 %.
 
 **Bloque 3 (índice Nasdaq Composite, desde 2026-12-18):** C · SMA200 + vol 12 % 100.0 (+0.00 %, peso hoy 0.0 %) | A · SMA200 100.0 (+0.00 %, peso hoy 0.0 %) | B · gradual 50/100/200 99.18 (-0.82 %, peso hoy 0.0 %) | Comprar y mantener 100.3 (+0.30 %, peso hoy 100 %). Último cierre 2026-12-31.
 
